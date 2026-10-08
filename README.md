@@ -26,4 +26,4 @@ Active development.
 
 **Prem Sharma**
 
-GitHub: https://github.com/premsharma8168
+GitHub: https://github.com/PremNSharma
