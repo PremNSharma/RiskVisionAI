@@ -1,0 +1,89 @@
+{
+  "selected_model": "Logistic regression",
+  "threshold": 0.31614783700107435,
+  "results": {
+    "Logistic regression": {
+      "threshold": 0.31614783700107435,
+      "validation": {
+        "accuracy": 0.9029519202290454,
+        "roc_auc": 0.9385461960150729,
+        "precision": 0.7173544375353307,
+        "recall": 0.7243150684931506,
+        "f1": 0.72081794944618,
+        "average_precision": 0.8025076177281114
+      },
+      "test": {
+        "accuracy": 0.9064449064449065,
+        "roc_auc": 0.9438946269692629,
+        "precision": 0.7448680351906158,
+        "recall": 0.7134831460674157,
+        "f1": 0.7288378766140603,
+        "average_precision": 0.8155543725637823
+      }
+    },
+    "Gradient boosting": {
+      "threshold": 0.28427146976316264,
+      "validation": {
+        "accuracy": 0.8992990423536381,
+        "roc_auc": 0.9373270023978463,
+        "precision": 0.6936507936507936,
+        "recall": 0.7482876712328768,
+        "f1": 0.7199341021416804,
+        "average_precision": 0.7992869939112873
+      },
+      "test": {
+        "accuracy": 0.9029799029799029,
+        "roc_auc": 0.942062961047519,
+        "precision": 0.7209944751381215,
+        "recall": 0.7331460674157303,
+        "f1": 0.7270194986072424,
+        "average_precision": 0.8091868452015988
+      }
+    }
+  },
+  "splits": {
+    "Train": {
+      "rows": 39770,
+      "from": "2020-01-01",
+      "through": "2023-12-31"
+    },
+    "Validation": {
+      "rows": 10129,
+      "from": "2024-01-01",
+      "through": "2024-12-31"
+    },
+    "Test": {
+      "rows": 10101,
+      "from": "2025-01-01",
+      "through": "2025-12-31"
+    }
+  },
+  "test_default_rate": 0.17622017622017622,
+  "majority_accuracy": 0.8237798237798237,
+  "confusion_matrix": [
+    [
+      7886,
+      435
+    ],
+    [
+      510,
+      1270
+    ]
+  ],
+  "data_source": "Synthetic demo",
+  "raw_rows": 60000,
+  "clean_rows": 60000,
+  "identical_duplicates_removed": 0,
+  "missing_feature_cells": {
+    "annual_income": 1525,
+    "loan_amount": 0,
+    "credit_score": 1455,
+    "debt_to_income": 0,
+    "interest_rate": 0,
+    "term_months": 0,
+    "employment_years": 1509,
+    "prior_delinquencies": 0,
+    "purpose": 0,
+    "home_ownership": 1551
+  }
+}

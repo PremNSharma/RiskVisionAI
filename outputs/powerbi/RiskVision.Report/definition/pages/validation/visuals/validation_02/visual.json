@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "validation_02",
+  "position": {
+    "x": 24,
+    "y": 225,
+    "width": 550,
+    "height": 420,
+    "z": 2000,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Confusion"
+                    }
+                  },
+                  "Property": "Actual"
+                }
+              },
+              "queryRef": "Confusion.Actual",
+              "nativeQueryRef": "Actual",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Confusion"
+                    }
+                  },
+                  "Property": "Predicted"
+                }
+              },
+              "queryRef": "Confusion.Predicted",
+              "nativeQueryRef": "Predicted",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Confusion"
+                    }
+                  },
+                  "Property": "Count"
+                }
+              },
+              "queryRef": "Confusion.Count",
+              "nativeQueryRef": "Count",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Selected model confusion matrix'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="Prem Sharma" />
+    <title>RiskVision AI | Loan portfolio | Prem Sharma</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #142638;
+        background: #f2f5f7;
+        font-synthesis: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 232px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      aside {
+        background: #142638;
+        color: #c7d5de;
+        padding: 30px 18px;
+      }
+      .brand {
+        font-size: 1.14rem;
+        font-weight: 800;
+        color: white;
+        letter-spacing: 0.015em;
+        padding: 0 10px;
+      }
+      .brand span {
+        color: #6ce1c5;
+      }
+      .byline {
+        display: block;
+        padding: 4px 10px 0;
+        font-size: 0.85rem;
+        color: #b8d1dd;
+      }
+      .summary {
+        border-left: 3px solid #108875;
+        padding: 6px 12px;
+        margin: 0 0 18px;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: #334f60;
+      }
+      nav {
+        display: grid;
+        gap: 7px;
+        margin-top: 36px;
+      }
+      button,
+      select {
+        font: inherit;
+      }
+      nav button {
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        padding: 11px 12px;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+      nav button:hover,
+      nav button[aria-current="page"] {
+        background: #25425a;
+        color: #fff;
+      }
+      nav button[aria-current="page"] {
+        box-shadow: inset 3px 0 #6ce1c5;
+      }
+      main {
+        padding: 32px clamp(18px, 4vw, 58px);
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px;
+        margin: 0 0 20px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(1.85rem, 4vw, 2.8rem);
+        letter-spacing: -0.055em;
+      }
+      h2 {
+        font-size: 1.1rem;
+        letter-spacing: -0.02em;
+        margin-bottom: 15px;
+      }
+      .source {
+        color: #176759;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .muted {
+        color: #526878;
+        font-size: 0.89rem;
+        margin-top: 8px;
+        line-height: 1.45;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+      .filters[hidden] {
+        display: none;
+      }
+      select {
+        min-width: 104px;
+        max-width: 210px;
+        background: white;
+        color: #183144;
+        border: 1px solid #b9c9d0;
+        border-radius: 8px;
+        padding: 7px 10px;
+      }
+      .grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+        margin-bottom: 16px;
+      }
+      .card,
+      .panel {
+        background: white;
+        border: 1px solid #dae5e9;
+        border-radius: 12px;
+        padding: 17px 19px;
+      }
+      .card span {
+        display: block;
+        color: #526878;
+        font-size: 0.83rem;
+        margin-bottom: 8px;
+      }
+      .card strong {
+        font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+        letter-spacing: -0.05em;
+        color: #142638;
+      }
+      .panel {
+        margin-bottom: 15px;
+      }
+      .chart-row {
+        display: grid;
+        grid-template-columns: minmax(110px, 165px) minmax(35px, 1fr) 80px;
+        align-items: center;
+        gap: 10px;
+        margin: 9px 0;
+        font-size: 0.85rem;
+      }
+      .track {
+        height: 11px;
+        background: #e8f3f1;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .bar {
+        height: 100%;
+        background: #0b7e6e;
+        border-radius: 6px;
+      }
+      .value {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 11px 12px;
+        border-bottom: 1px solid #e3ebee;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      thead {
+        color: #415c6c;
+        background: #f1f6f8;
+      }
+      tbody tr:last-child td {
+        border: 0;
+      }
+      .selected {
+        background: #e4f4ef;
+      }
+      :focus-visible {
+        outline: 3px solid #07877e;
+        outline-offset: 2px;
+      }
+      @media (max-width: 720px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        aside {
+          padding: 16px 14px;
+        }
+        nav {
+          display: flex;
+          overflow-x: auto;
+          margin-top: 12px;
+        }
+        nav button {
+          white-space: nowrap;
+        }
+        main {
+          padding-top: 20px;
+        }
+        .chart-row {
+          grid-template-columns: minmax(76px, 115px) 1fr 63px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <div class="brand">RiskVision <span>AI</span></div>
+        <p class="byline">by Prem Sharma</p>
+        <nav aria-label="Report pages"></nav>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <p class="source" id="source"></p>
+            <h1 id="heading"></h1>
+            <p class="muted" id="subtitle"></p>
+          </div>
+          <div class="filters" id="filters">
+            <select id="year" aria-label="Origination year"></select>
+            <select id="purpose" aria-label="Loan purpose"></select>
+          </div>
+        </header>
+        <div id="content" aria-live="polite"></div>
+      </main>
+    </div>
+    <script>
+      "use strict";
+      const data = /* RISK_DATA */ null;
+      const views = {
+        overview: [
+          "Portfolio overview",
+          "Funded volume and observed defaults across the selected portfolio.",
+        ],
+        segments: ["Loan segments", "Compare borrowing purposes by volume, default rate, and principal."],
+        trends: [
+          "Origination trends",
+          "Group historical outcomes by the month each loan was originated.",
+        ],
+        exposure: ["Risk exposure", "Funded principal and observed outcomes for held-out loans only."],
+        validation: [
+          "Model validation",
+          "Results for the full test period, with both models evaluated on the same loans.",
+        ],
+      };
+      const metricLabels = {
+        accuracy: "Accuracy",
+        roc_auc: "ROC AUC",
+        precision: "Precision",
+        recall: "Recall",
+        f1: "F1",
+        average_precision: "Average precision",
+      };
+      const find = (id) => document.getElementById(id);
+      const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+      const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+      const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
+      const fmt = (n) => number.format(n);
+      const pct = (n) => percent.format(n);
+      const escapeText = (value) =>
+        String(value).replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      const ratio = (a, b) => (b ? a / b : 0);
+      let page = "overview";
+
+      function sum(rows) {
+        const totals = { loans: 0, defaults: 0, principal: 0, defaulted_principal: 0 };
+        for (const row of rows) for (const field of Object.keys(totals)) totals[field] += row[field];
+        return totals;
+      }
+      function groups(rows, field) {
+        const grouped = new Map();
+        for (const row of rows) {
+          if (!grouped.has(row[field])) grouped.set(row[field], []);
+          grouped.get(row[field]).push(row);
+        }
+        return [...grouped]
+          .map(([name, items]) => ({ name, ...sum(items) }))
+          .sort((a, b) => a.name.localeCompare(b.name));
+      }
+      function cards(items) {
+        return (
+          '<div class="grid">' +
+          items
+            .map(
+              ([label, value]) =>
+                '<div class="card"><span>' +
+                escapeText(label) +
+                "</span><strong>" +
+                escapeText(value) +
+                "</strong></div>",
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function bars(title, rows, getValue, format) {
+        const maximum = Math.max(0, ...rows.map(getValue));
+        const graph = rows
+          .map((row) => {
+            const value = getValue(row);
+            return (
+              '<div class="chart-row"><span>' +
+              escapeText(row.name) +
+              '</span><div class="track" aria-hidden="true"><div class="bar" style="width:' +
+              100 * ratio(value, maximum) +
+              '%"></div></div><span class="value">' +
+              format(value) +
+              "</span></div>"
+            );
+          })
+          .join("");
+        return '<section class="panel"><h2>' + title + "</h2>" + graph + "</section>";
+      }
+      function table(title, headers, rows, selectedIndex = -1) {
+        return (
+          '<section class="panel"><h2>' +
+          title +
+          '</h2><div class="scroll"><table aria-label="' +
+          escapeText(title) +
+          '"><thead><tr>' +
+          headers.map((h) => '<th scope="col">' + escapeText(h) + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows
+            .map(
+              (row, i) =>
+                "<tr" +
+                (i === selectedIndex ? ' class="selected"' : "") +
+                ">" +
+                row.map((cell) => "<td>" + escapeText(cell) + "</td>").join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table></div></section>"
+        );
+      }
+      const defaultRate = (row) => ratio(row.defaults, row.loans);
+      const loanRows = (rows) =>
+        rows.map((r) => [r.name, fmt(r.loans), fmt(r.defaults), pct(defaultRate(r)), fmt(r.principal)]);
+      const loanHeaders = (label) => [label, "Loans", "Defaults", "Default rate", "Funded principal"];
+
+      function overviewNote(purposes, totals) {
+        let message = fmt(totals.defaults) + " of " + fmt(totals.loans) + " loans defaulted.";
+        if (purposes.length > 1) {
+          const largest = purposes.reduce((a, b) => (a.loans > b.loans ? a : b));
+          const highest = purposes.reduce((a, b) => (defaultRate(a) > defaultRate(b) ? a : b));
+          message +=
+            " " +
+            largest.name +
+            " had the most loans (" +
+            fmt(largest.loans) +
+            "). " +
+            highest.name +
+            " had the highest default rate (" +
+            pct(defaultRate(highest)) +
+            ").";
+        }
+        return '<p class="summary">' + escapeText(message) + "</p>";
+      }
+      function validation(r) {
+        const chosen = r.results[r.selected_model].test;
+        const names = Object.keys(r.results);
+        const rows = names.map((name) => [
+          name,
+          ...Object.keys(metricLabels).map((key) => pct(r.results[name].test[key])),
+          pct(r.results[name].threshold),
+        ]);
+        const [negative, positive] = r.confusion_matrix;
+        const cohort = r.splits.Test;
+        return (
+          cards([
+            ["Selected model", r.selected_model],
+            ["Test loans", fmt(cohort.rows)],
+            ["Majority baseline", pct(r.majority_accuracy)],
+            ["Test default rate", pct(r.test_default_rate)],
+          ]) +
+          table(
+            "Held-out comparison",
+            ["Model", ...Object.values(metricLabels), "Threshold"],
+            rows,
+            names.indexOf(r.selected_model),
+          ) +
+          table(
+            "Selected model confusion matrix",
+            ["Actual outcome", "Predicted no default", "Predicted default"],
+            [
+              ["No default", ...negative.map(fmt)],
+              ["Default", ...positive.map(fmt)],
+            ],
+          ) +
+          '<p class="muted">Test cohort ' +
+          escapeText(cohort.from) +
+          " to " +
+          escapeText(cohort.through) +
+          " · Selected model recall " +
+          pct(chosen.recall) +
+          ".</p>"
+        );
+      }
+      function renderPage(pageName) {
+        page = pageName;
+        for (const button of document.querySelectorAll("nav button")) {
+          if (button.dataset.page === page) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        }
+        find("heading").textContent = views[page][0];
+        find("subtitle").textContent = views[page][1];
+        find("filters").hidden = page === "validation";
+        let rows = data.segments.filter(
+          (row) =>
+            (!find("year").value || row.origination_month.startsWith(find("year").value + "-")) &&
+            (!find("purpose").value || row.purpose === find("purpose").value),
+        );
+        if (page === "exposure") rows = rows.filter((r) => r.risk_band !== "Unscored");
+        const totals = sum(rows);
+        const purposes = groups(rows, "purpose");
+        const months = groups(rows, "origination_month");
+        let html;
+        if (page === "validation") {
+          html = validation(data.report);
+        } else if (!rows.length) {
+          html = '<section class="panel"><p>No loans match these filters.</p>';
+          if (page === "exposure") {
+            const test = data.report.splits.Test;
+            html +=
+              '<p class="muted">Scored loans cover ' +
+              escapeText(test.from) +
+              " through " +
+              escapeText(test.through) +
+              ". Choose All years to include this period.</p>";
+          }
+          html += "</section>";
+        } else if (page === "overview") {
+          html =
+            cards([
+              ["Loans", fmt(totals.loans)],
+              ["Default rate", pct(defaultRate(totals))],
+              ["Funded principal", compact.format(totals.principal)],
+              ["Defaulted principal", compact.format(totals.defaulted_principal)],
+            ]) +
+            overviewNote(purposes, totals) +
+            bars("Loan volume by purpose", purposes, (r) => r.loans, fmt) +
+            bars("Default rate by purpose", purposes, defaultRate, pct);
+        } else if (page === "segments") {
+          html =
+            bars("Default rate by purpose", purposes, defaultRate, pct) +
+            table("Segment performance", loanHeaders("Purpose"), loanRows(purposes));
+        } else if (page === "trends") {
+          html =
+            bars("Default rate by origination month", months, defaultRate, pct) +
+            table("Monthly originations", loanHeaders("Origination month"), loanRows(months));
+        } else {
+          const order = ["Low", "Medium", "High"];
+          const risks = groups(rows, "risk_band").sort(
+            (a, b) => order.indexOf(a.name) - order.indexOf(b.name),
+          );
+          html =
+            cards([
+              ["Held-out loans", fmt(totals.loans)],
+              ["Observed defaults", fmt(totals.defaults)],
+              ["Funded principal", compact.format(totals.principal)],
+            ]) +
+            bars("Default rate by risk band", risks, defaultRate, pct) +
+            table("Held-out exposure by band", loanHeaders("Risk band"), loanRows(risks)) +
+            '<p class="muted">Low &lt;10% · Medium 10% to &lt;30% · High ≥30% model score.</p>';
+        }
+        find("content").innerHTML = html;
+      }
+      function init() {
+        if (!data) {
+          find("heading").textContent = "Open outputs/dashboard.html to view the report";
+          find("filters").hidden = true;
+          return;
+        }
+        find("source").textContent = data.report.data_source;
+        const nav = document.querySelector("nav");
+        for (const [key, [label]] of Object.entries(views)) {
+          const button = document.createElement("button");
+          button.textContent = label;
+          button.dataset.page = key;
+          button.addEventListener("click", () => renderPage(key));
+          nav.append(button);
+        }
+        const filterOptions = {
+          year: [
+            "All years",
+            [...new Set(data.segments.map((r) => r.origination_month.slice(0, 4)))].sort(),
+          ],
+          purpose: ["All purposes", [...new Set(data.segments.map((r) => r.purpose))].sort()],
+        };
+        for (const [id, [label, values]] of Object.entries(filterOptions)) {
+          const select = find(id);
+          select.add(new Option(label, ""));
+          for (const value of values) select.add(new Option(value, value));
+          select.addEventListener("change", () => renderPage(page));
+        }
+        renderPage(page);
+      }
+      init();
+    </script>
+  </body>
+</html>

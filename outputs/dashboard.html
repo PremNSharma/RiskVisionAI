@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="Prem Sharma" />
+    <title>RiskVision AI | Loan portfolio | Prem Sharma</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #142638;
+        background: #f2f5f7;
+        font-synthesis: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 232px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      aside {
+        background: #142638;
+        color: #c7d5de;
+        padding: 30px 18px;
+      }
+      .brand {
+        font-size: 1.14rem;
+        font-weight: 800;
+        color: white;
+        letter-spacing: 0.015em;
+        padding: 0 10px;
+      }
+      .brand span {
+        color: #6ce1c5;
+      }
+      .byline {
+        display: block;
+        padding: 4px 10px 0;
+        font-size: 0.85rem;
+        color: #b8d1dd;
+      }
+      .summary {
+        border-left: 3px solid #108875;
+        padding: 6px 12px;
+        margin: 0 0 18px;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: #334f60;
+      }
+      nav {
+        display: grid;
+        gap: 7px;
+        margin-top: 36px;
+      }
+      button,
+      select {
+        font: inherit;
+      }
+      nav button {
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        padding: 11px 12px;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+      nav button:hover,
+      nav button[aria-current="page"] {
+        background: #25425a;
+        color: #fff;
+      }
+      nav button[aria-current="page"] {
+        box-shadow: inset 3px 0 #6ce1c5;
+      }
+      main {
+        padding: 32px clamp(18px, 4vw, 58px);
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px;
+        margin: 0 0 20px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(1.85rem, 4vw, 2.8rem);
+        letter-spacing: -0.055em;
+      }
+      h2 {
+        font-size: 1.1rem;
+        letter-spacing: -0.02em;
+        margin-bottom: 15px;
+      }
+      .source {
+        color: #176759;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .muted {
+        color: #526878;
+        font-size: 0.89rem;
+        margin-top: 8px;
+        line-height: 1.45;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+      .filters[hidden] {
+        display: none;
+      }
+      select {
+        min-width: 104px;
+        max-width: 210px;
+        background: white;
+        color: #183144;
+        border: 1px solid #b9c9d0;
+        border-radius: 8px;
+        padding: 7px 10px;
+      }
+      .grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+        margin-bottom: 16px;
+      }
+      .card,
+      .panel {
+        background: white;
+        border: 1px solid #dae5e9;
+        border-radius: 12px;
+        padding: 17px 19px;
+      }
+      .card span {
+        display: block;
+        color: #526878;
+        font-size: 0.83rem;
+        margin-bottom: 8px;
+      }
+      .card strong {
+        font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+        letter-spacing: -0.05em;
+        color: #142638;
+      }
+      .panel {
+        margin-bottom: 15px;
+      }
+      .chart-row {
+        display: grid;
+        grid-template-columns: minmax(110px, 165px) minmax(35px, 1fr) 80px;
+        align-items: center;
+        gap: 10px;
+        margin: 9px 0;
+        font-size: 0.85rem;
+      }
+      .track {
+        height: 11px;
+        background: #e8f3f1;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .bar {
+        height: 100%;
+        background: #0b7e6e;
+        border-radius: 6px;
+      }
+      .value {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 11px 12px;
+        border-bottom: 1px solid #e3ebee;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      thead {
+        color: #415c6c;
+        background: #f1f6f8;
+      }
+      tbody tr:last-child td {
+        border: 0;
+      }
+      .selected {
+        background: #e4f4ef;
+      }
+      :focus-visible {
+        outline: 3px solid #07877e;
+        outline-offset: 2px;
+      }
+      @media (max-width: 720px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        aside {
+          padding: 16px 14px;
+        }
+        nav {
+          display: flex;
+          overflow-x: auto;
+          margin-top: 12px;
+        }
+        nav button {
+          white-space: nowrap;
+        }
+        main {
+          padding-top: 20px;
+        }
+        .chart-row {
+          grid-template-columns: minmax(76px, 115px) 1fr 63px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <div class="brand">RiskVision <span>AI</span></div>
+        <p class="byline">by Prem Sharma</p>
+        <nav aria-label="Report pages"></nav>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <p class="source" id="source"></p>
+            <h1 id="heading"></h1>
+            <p class="muted" id="subtitle"></p>
+          </div>
+          <div class="filters" id="filters">
+            <select id="year" aria-label="Origination year"></select>
+            <select id="purpose" aria-label="Loan purpose"></select>
+          </div>
+        </header>
+        <div id="content" aria-live="polite"></div>
+      </main>
+    </div>
+    <script>
+      "use strict";
+      const data = {"segments": [{"origination_month": "2020-01", "purpose": "Auto", "risk_band": "Unscored", "loans": 100, "defaults": 13, "principal": 1274714.0, "defaulted_principal": 249161.0}, {"origination_month": "2020-01", "purpose": "Business", "risk_band": "Unscored", "loans": 82, "defaults": 16, "principal": 877319.0, "defaulted_principal": 187642.0}, {"origination_month": "2020-01", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 320, "defaults": 39, "principal": 3750482.0, "defaulted_principal": 532299.0}, {"origination_month": "2020-01", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 130, "defaults": 15, "principal": 1645394.0, "defaulted_principal": 218751.0}, {"origination_month": "2020-01", "purpose": "Personal", "risk_band": "Unscored", "loans": 209, "defaults": 19, "principal": 2493753.0, "defaulted_principal": 355927.0}, {"origination_month": "2020-02", "purpose": "Auto", "risk_band": "Unscored", "loans": 113, "defaults": 17, "principal": 1319487.0, "defaulted_principal": 271311.0}, {"origination_month": "2020-02", "purpose": "Business", "risk_band": "Unscored", "loans": 84, "defaults": 9, "principal": 1137079.0, "defaulted_principal": 212661.0}, {"origination_month": "2020-02", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 313, "defaults": 52, "principal": 3695694.0, "defaulted_principal": 869390.0}, {"origination_month": "2020-02", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 114, "defaults": 13, "principal": 1372518.0, "defaulted_principal": 178180.0}, {"origination_month": "2020-02", "purpose": "Personal", "risk_band": "Unscored", "loans": 179, "defaults": 38, "principal": 2191241.0, "defaulted_principal": 645402.0}, {"origination_month": "2020-03", "purpose": "Auto", "risk_band": "Unscored", "loans": 109, "defaults": 12, "principal": 1512807.0, "defaulted_principal": 257117.0}, {"origination_month": "2020-03", "purpose": "Business", "risk_band": "Unscored", "loans": 89, "defaults": 19, "principal": 1223185.0, "defaulted_principal": 318433.0}, {"origination_month": "2020-03", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 335, "defaults": 46, "principal": 3894550.0, "defaulted_principal": 757336.0}, {"origination_month": "2020-03", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 140, "defaults": 17, "principal": 1697498.0, "defaulted_principal": 235779.0}, {"origination_month": "2020-03", "purpose": "Personal", "risk_band": "Unscored", "loans": 209, "defaults": 29, "principal": 2350302.0, "defaulted_principal": 487664.0}, {"origination_month": "2020-04", "purpose": "Auto", "risk_band": "Unscored", "loans": 108, "defaults": 12, "principal": 1472327.0, "defaulted_principal": 213587.0}, {"origination_month": "2020-04", "purpose": "Business", "risk_band": "Unscored", "loans": 70, "defaults": 6, "principal": 860418.0, "defaulted_principal": 74288.0}, {"origination_month": "2020-04", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 317, "defaults": 53, "principal": 3564043.0, "defaulted_principal": 779994.0}, {"origination_month": "2020-04", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 134, "defaults": 21, "principal": 1744836.0, "defaulted_principal": 425043.0}, {"origination_month": "2020-04", "purpose": "Personal", "risk_band": "Unscored", "loans": 206, "defaults": 29, "principal": 2286204.0, "defaulted_principal": 433912.0}, {"origination_month": "2020-05", "purpose": "Auto", "risk_band": "Unscored", "loans": 130, "defaults": 22, "principal": 1492408.0, "defaulted_principal": 342105.0}, {"origination_month": "2020-05", "purpose": "Business", "risk_band": "Unscored", "loans": 67, "defaults": 14, "principal": 843482.0, "defaulted_principal": 267239.0}, {"origination_month": "2020-05", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 293, "defaults": 38, "principal": 3427422.0, "defaulted_principal": 596401.0}, {"origination_month": "2020-05", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 117, "defaults": 15, "principal": 1320494.0, "defaulted_principal": 245083.0}, {"origination_month": "2020-05", "purpose": "Personal", "risk_band": "Unscored", "loans": 174, "defaults": 21, "principal": 2099713.0, "defaulted_principal": 309460.0}, {"origination_month": "2020-06", "purpose": "Auto", "risk_band": "Unscored", "loans": 106, "defaults": 13, "principal": 1272243.0, "defaulted_principal": 184488.0}, {"origination_month": "2020-06", "purpose": "Business", "risk_band": "Unscored", "loans": 66, "defaults": 13, "principal": 949438.0, "defaulted_principal": 272367.0}, {"origination_month": "2020-06", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 310, "defaults": 50, "principal": 3842446.0, "defaulted_principal": 803080.0}, {"origination_month": "2020-06", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 126, "defaults": 14, "principal": 1431634.0, "defaulted_principal": 217691.0}, {"origination_month": "2020-06", "purpose": "Personal", "risk_band": "Unscored", "loans": 196, "defaults": 29, "principal": 2556368.0, "defaulted_principal": 479218.0}, {"origination_month": "2020-07", "purpose": "Auto", "risk_band": "Unscored", "loans": 118, "defaults": 12, "principal": 1339901.0, "defaulted_principal": 221492.0}, {"origination_month": "2020-07", "purpose": "Business", "risk_band": "Unscored", "loans": 81, "defaults": 8, "principal": 918710.0, "defaulted_principal": 90981.0}, {"origination_month": "2020-07", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 312, "defaults": 42, "principal": 3653379.0, "defaulted_principal": 542656.0}, {"origination_month": "2020-07", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 112, "defaults": 19, "principal": 1419032.0, "defaulted_principal": 347390.0}, {"origination_month": "2020-07", "purpose": "Personal", "risk_band": "Unscored", "loans": 200, "defaults": 29, "principal": 2435094.0, "defaulted_principal": 439291.0}, {"origination_month": "2020-08", "purpose": "Auto", "risk_band": "Unscored", "loans": 124, "defaults": 18, "principal": 1496776.0, "defaulted_principal": 259322.0}, {"origination_month": "2020-08", "purpose": "Business", "risk_band": "Unscored", "loans": 65, "defaults": 9, "principal": 830940.0, "defaulted_principal": 125065.0}, {"origination_month": "2020-08", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 350, "defaults": 58, "principal": 4694621.0, "defaulted_principal": 976900.0}, {"origination_month": "2020-08", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 123, "defaults": 21, "principal": 1598919.0, "defaulted_principal": 409264.0}, {"origination_month": "2020-08", "purpose": "Personal", "risk_band": "Unscored", "loans": 179, "defaults": 13, "principal": 2052459.0, "defaulted_principal": 223071.0}, {"origination_month": "2020-09", "purpose": "Auto", "risk_band": "Unscored", "loans": 133, "defaults": 17, "principal": 1633093.0, "defaulted_principal": 270190.0}, {"origination_month": "2020-09", "purpose": "Business", "risk_band": "Unscored", "loans": 82, "defaults": 14, "principal": 1056063.0, "defaulted_principal": 203446.0}, {"origination_month": "2020-09", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 294, "defaults": 45, "principal": 3633833.0, "defaulted_principal": 769560.0}, {"origination_month": "2020-09", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 127, "defaults": 24, "principal": 1652487.0, "defaulted_principal": 337231.0}, {"origination_month": "2020-09", "purpose": "Personal", "risk_band": "Unscored", "loans": 179, "defaults": 23, "principal": 2048095.0, "defaulted_principal": 244272.0}, {"origination_month": "2020-10", "purpose": "Auto", "risk_band": "Unscored", "loans": 112, "defaults": 23, "principal": 1227794.0, "defaulted_principal": 277537.0}, {"origination_month": "2020-10", "purpose": "Business", "risk_band": "Unscored", "loans": 76, "defaults": 13, "principal": 859076.0, "defaulted_principal": 212421.0}, {"origination_month": "2020-10", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 316, "defaults": 49, "principal": 3958361.0, "defaulted_principal": 828846.0}, {"origination_month": "2020-10", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 124, "defaults": 22, "principal": 1513331.0, "defaulted_principal": 348243.0}, {"origination_month": "2020-10", "purpose": "Personal", "risk_band": "Unscored", "loans": 225, "defaults": 34, "principal": 2600822.0, "defaulted_principal": 509563.0}, {"origination_month": "2020-11", "purpose": "Auto", "risk_band": "Unscored", "loans": 116, "defaults": 13, "principal": 1381691.0, "defaulted_principal": 195202.0}, {"origination_month": "2020-11", "purpose": "Business", "risk_band": "Unscored", "loans": 88, "defaults": 15, "principal": 1011931.0, "defaulted_principal": 252443.0}, {"origination_month": "2020-11", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 315, "defaults": 45, "principal": 3830185.0, "defaulted_principal": 746320.0}, {"origination_month": "2020-11", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 110, "defaults": 9, "principal": 1135040.0, "defaulted_principal": 139998.0}, {"origination_month": "2020-11", "purpose": "Personal", "risk_band": "Unscored", "loans": 203, "defaults": 24, "principal": 2101408.0, "defaulted_principal": 301365.0}, {"origination_month": "2020-12", "purpose": "Auto", "risk_band": "Unscored", "loans": 106, "defaults": 12, "principal": 1241561.0, "defaulted_principal": 216951.0}, {"origination_month": "2020-12", "purpose": "Business", "risk_band": "Unscored", "loans": 79, "defaults": 15, "principal": 922763.0, "defaulted_principal": 289621.0}, {"origination_month": "2020-12", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 345, "defaults": 39, "principal": 3773963.0, "defaulted_principal": 564752.0}, {"origination_month": "2020-12", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 113, "defaults": 18, "principal": 1282250.0, "defaulted_principal": 293974.0}, {"origination_month": "2020-12", "purpose": "Personal", "risk_band": "Unscored", "loans": 227, "defaults": 25, "principal": 2723625.0, "defaulted_principal": 410902.0}, {"origination_month": "2021-01", "purpose": "Auto", "risk_band": "Unscored", "loans": 117, "defaults": 20, "principal": 1222559.0, "defaulted_principal": 284451.0}, {"origination_month": "2021-01", "purpose": "Business", "risk_band": "Unscored", "loans": 88, "defaults": 12, "principal": 1152585.0, "defaulted_principal": 167359.0}, {"origination_month": "2021-01", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 315, "defaults": 43, "principal": 3696613.0, "defaulted_principal": 658888.0}, {"origination_month": "2021-01", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 119, "defaults": 15, "principal": 1282503.0, "defaulted_principal": 227539.0}, {"origination_month": "2021-01", "purpose": "Personal", "risk_band": "Unscored", "loans": 219, "defaults": 27, "principal": 2741450.0, "defaulted_principal": 446963.0}, {"origination_month": "2021-02", "purpose": "Auto", "risk_band": "Unscored", "loans": 109, "defaults": 22, "principal": 1391306.0, "defaulted_principal": 442563.0}, {"origination_month": "2021-02", "purpose": "Business", "risk_band": "Unscored", "loans": 66, "defaults": 12, "principal": 848962.0, "defaulted_principal": 185782.0}, {"origination_month": "2021-02", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 277, "defaults": 41, "principal": 3114149.0, "defaulted_principal": 726501.0}, {"origination_month": "2021-02", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 97, "defaults": 12, "principal": 1367420.0, "defaulted_principal": 294834.0}, {"origination_month": "2021-02", "purpose": "Personal", "risk_band": "Unscored", "loans": 169, "defaults": 19, "principal": 2061138.0, "defaulted_principal": 339362.0}, {"origination_month": "2021-03", "purpose": "Auto", "risk_band": "Unscored", "loans": 103, "defaults": 14, "principal": 1287228.0, "defaulted_principal": 222862.0}, {"origination_month": "2021-03", "purpose": "Business", "risk_band": "Unscored", "loans": 70, "defaults": 19, "principal": 807891.0, "defaulted_principal": 239260.0}, {"origination_month": "2021-03", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 319, "defaults": 50, "principal": 3785219.0, "defaulted_principal": 736158.0}, {"origination_month": "2021-03", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 131, "defaults": 15, "principal": 1619914.0, "defaulted_principal": 243493.0}, {"origination_month": "2021-03", "purpose": "Personal", "risk_band": "Unscored", "loans": 207, "defaults": 31, "principal": 2369680.0, "defaulted_principal": 429089.0}, {"origination_month": "2021-04", "purpose": "Auto", "risk_band": "Unscored", "loans": 109, "defaults": 18, "principal": 1306737.0, "defaulted_principal": 325349.0}, {"origination_month": "2021-04", "purpose": "Business", "risk_band": "Unscored", "loans": 66, "defaults": 10, "principal": 812246.0, "defaulted_principal": 148291.0}, {"origination_month": "2021-04", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 320, "defaults": 47, "principal": 3782037.0, "defaulted_principal": 670969.0}, {"origination_month": "2021-04", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 131, "defaults": 30, "principal": 1751063.0, "defaulted_principal": 483824.0}, {"origination_month": "2021-04", "purpose": "Personal", "risk_band": "Unscored", "loans": 218, "defaults": 32, "principal": 2661561.0, "defaulted_principal": 428273.0}, {"origination_month": "2021-05", "purpose": "Auto", "risk_band": "Unscored", "loans": 112, "defaults": 15, "principal": 1325541.0, "defaulted_principal": 263160.0}, {"origination_month": "2021-05", "purpose": "Business", "risk_band": "Unscored", "loans": 75, "defaults": 11, "principal": 913658.0, "defaulted_principal": 219923.0}, {"origination_month": "2021-05", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 321, "defaults": 41, "principal": 3798765.0, "defaulted_principal": 653095.0}, {"origination_month": "2021-05", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 132, "defaults": 17, "principal": 1608855.0, "defaulted_principal": 262505.0}, {"origination_month": "2021-05", "purpose": "Personal", "risk_band": "Unscored", "loans": 180, "defaults": 28, "principal": 2204948.0, "defaulted_principal": 484117.0}, {"origination_month": "2021-06", "purpose": "Auto", "risk_band": "Unscored", "loans": 129, "defaults": 11, "principal": 1523681.0, "defaulted_principal": 160103.0}, {"origination_month": "2021-06", "purpose": "Business", "risk_band": "Unscored", "loans": 79, "defaults": 14, "principal": 849958.0, "defaulted_principal": 192568.0}, {"origination_month": "2021-06", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 297, "defaults": 31, "principal": 3490530.0, "defaulted_principal": 619677.0}, {"origination_month": "2021-06", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 122, "defaults": 24, "principal": 1671132.0, "defaulted_principal": 380985.0}, {"origination_month": "2021-06", "purpose": "Personal", "risk_band": "Unscored", "loans": 190, "defaults": 30, "principal": 2342820.0, "defaulted_principal": 481565.0}, {"origination_month": "2021-07", "purpose": "Auto", "risk_band": "Unscored", "loans": 105, "defaults": 15, "principal": 1337364.0, "defaulted_principal": 216982.0}, {"origination_month": "2021-07", "purpose": "Business", "risk_band": "Unscored", "loans": 71, "defaults": 14, "principal": 866260.0, "defaulted_principal": 169541.0}, {"origination_month": "2021-07", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 329, "defaults": 40, "principal": 4021837.0, "defaulted_principal": 619418.0}, {"origination_month": "2021-07", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 136, "defaults": 19, "principal": 1608328.0, "defaulted_principal": 335660.0}, {"origination_month": "2021-07", "purpose": "Personal", "risk_band": "Unscored", "loans": 202, "defaults": 22, "principal": 2243005.0, "defaulted_principal": 341271.0}, {"origination_month": "2021-08", "purpose": "Auto", "risk_band": "Unscored", "loans": 108, "defaults": 10, "principal": 1174548.0, "defaulted_principal": 170633.0}, {"origination_month": "2021-08", "purpose": "Business", "risk_band": "Unscored", "loans": 80, "defaults": 18, "principal": 1001808.0, "defaulted_principal": 284214.0}, {"origination_month": "2021-08", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 338, "defaults": 54, "principal": 4070728.0, "defaulted_principal": 858659.0}, {"origination_month": "2021-08", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 120, "defaults": 19, "principal": 1584975.0, "defaulted_principal": 334303.0}, {"origination_month": "2021-08", "purpose": "Personal", "risk_band": "Unscored", "loans": 221, "defaults": 27, "principal": 2369566.0, "defaulted_principal": 281905.0}, {"origination_month": "2021-09", "purpose": "Auto", "risk_band": "Unscored", "loans": 113, "defaults": 13, "principal": 1366982.0, "defaulted_principal": 203754.0}, {"origination_month": "2021-09", "purpose": "Business", "risk_band": "Unscored", "loans": 69, "defaults": 11, "principal": 846551.0, "defaulted_principal": 149935.0}, {"origination_month": "2021-09", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 338, "defaults": 46, "principal": 3985688.0, "defaulted_principal": 792375.0}, {"origination_month": "2021-09", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 111, "defaults": 14, "principal": 1355552.0, "defaulted_principal": 222466.0}, {"origination_month": "2021-09", "purpose": "Personal", "risk_band": "Unscored", "loans": 172, "defaults": 26, "principal": 2063068.0, "defaulted_principal": 384785.0}, {"origination_month": "2021-10", "purpose": "Auto", "risk_band": "Unscored", "loans": 111, "defaults": 14, "principal": 1402454.0, "defaulted_principal": 284084.0}, {"origination_month": "2021-10", "purpose": "Business", "risk_band": "Unscored", "loans": 95, "defaults": 15, "principal": 1100402.0, "defaulted_principal": 222429.0}, {"origination_month": "2021-10", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 341, "defaults": 41, "principal": 3930068.0, "defaulted_principal": 659529.0}, {"origination_month": "2021-10", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 124, "defaults": 16, "principal": 1347901.0, "defaulted_principal": 207865.0}, {"origination_month": "2021-10", "purpose": "Personal", "risk_band": "Unscored", "loans": 196, "defaults": 31, "principal": 2607745.0, "defaulted_principal": 487904.0}, {"origination_month": "2021-11", "purpose": "Auto", "risk_band": "Unscored", "loans": 109, "defaults": 15, "principal": 1200943.0, "defaulted_principal": 226508.0}, {"origination_month": "2021-11", "purpose": "Business", "risk_band": "Unscored", "loans": 73, "defaults": 8, "principal": 854480.0, "defaulted_principal": 113166.0}, {"origination_month": "2021-11", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 303, "defaults": 45, "principal": 3707553.0, "defaulted_principal": 743693.0}, {"origination_month": "2021-11", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 124, "defaults": 11, "principal": 1345493.0, "defaulted_principal": 259063.0}, {"origination_month": "2021-11", "purpose": "Personal", "risk_band": "Unscored", "loans": 197, "defaults": 25, "principal": 2410516.0, "defaulted_principal": 409886.0}, {"origination_month": "2021-12", "purpose": "Auto", "risk_band": "Unscored", "loans": 118, "defaults": 11, "principal": 1405683.0, "defaulted_principal": 133047.0}, {"origination_month": "2021-12", "purpose": "Business", "risk_band": "Unscored", "loans": 71, "defaults": 15, "principal": 886351.0, "defaulted_principal": 268792.0}, {"origination_month": "2021-12", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 317, "defaults": 41, "principal": 3833722.0, "defaulted_principal": 618651.0}, {"origination_month": "2021-12", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 116, "defaults": 25, "principal": 1402713.0, "defaulted_principal": 396262.0}, {"origination_month": "2021-12", "purpose": "Personal", "risk_band": "Unscored", "loans": 211, "defaults": 23, "principal": 2428389.0, "defaulted_principal": 378831.0}, {"origination_month": "2022-01", "purpose": "Auto", "risk_band": "Unscored", "loans": 131, "defaults": 23, "principal": 1564274.0, "defaulted_principal": 342606.0}, {"origination_month": "2022-01", "purpose": "Business", "risk_band": "Unscored", "loans": 81, "defaults": 14, "principal": 1105974.0, "defaulted_principal": 218033.0}, {"origination_month": "2022-01", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 303, "defaults": 48, "principal": 3657470.0, "defaulted_principal": 792052.0}, {"origination_month": "2022-01", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 128, "defaults": 28, "principal": 1651456.0, "defaulted_principal": 495397.0}, {"origination_month": "2022-01", "purpose": "Personal", "risk_band": "Unscored", "loans": 212, "defaults": 32, "principal": 2462450.0, "defaulted_principal": 496316.0}, {"origination_month": "2022-02", "purpose": "Auto", "risk_band": "Unscored", "loans": 118, "defaults": 26, "principal": 1724880.0, "defaulted_principal": 463087.0}, {"origination_month": "2022-02", "purpose": "Business", "risk_band": "Unscored", "loans": 73, "defaults": 20, "principal": 1016442.0, "defaulted_principal": 318850.0}, {"origination_month": "2022-02", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 294, "defaults": 41, "principal": 3547393.0, "defaulted_principal": 601786.0}, {"origination_month": "2022-02", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 106, "defaults": 14, "principal": 1154997.0, "defaulted_principal": 191172.0}, {"origination_month": "2022-02", "purpose": "Personal", "risk_band": "Unscored", "loans": 179, "defaults": 40, "principal": 2514278.0, "defaulted_principal": 740169.0}, {"origination_month": "2022-03", "purpose": "Auto", "risk_band": "Unscored", "loans": 113, "defaults": 16, "principal": 1420114.0, "defaulted_principal": 302316.0}, {"origination_month": "2022-03", "purpose": "Business", "risk_band": "Unscored", "loans": 72, "defaults": 16, "principal": 771103.0, "defaulted_principal": 182158.0}, {"origination_month": "2022-03", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 303, "defaults": 57, "principal": 3646186.0, "defaulted_principal": 873592.0}, {"origination_month": "2022-03", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 125, "defaults": 14, "principal": 1521183.0, "defaulted_principal": 173838.0}, {"origination_month": "2022-03", "purpose": "Personal", "risk_band": "Unscored", "loans": 197, "defaults": 36, "principal": 2252764.0, "defaulted_principal": 540115.0}, {"origination_month": "2022-04", "purpose": "Auto", "risk_band": "Unscored", "loans": 110, "defaults": 18, "principal": 1292865.0, "defaulted_principal": 273819.0}, {"origination_month": "2022-04", "purpose": "Business", "risk_band": "Unscored", "loans": 72, "defaults": 7, "principal": 995127.0, "defaulted_principal": 152267.0}, {"origination_month": "2022-04", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 289, "defaults": 50, "principal": 3500061.0, "defaulted_principal": 799808.0}, {"origination_month": "2022-04", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 117, "defaults": 13, "principal": 1461808.0, "defaulted_principal": 273634.0}, {"origination_month": "2022-04", "purpose": "Personal", "risk_band": "Unscored", "loans": 213, "defaults": 26, "principal": 2408739.0, "defaulted_principal": 426779.0}, {"origination_month": "2022-05", "purpose": "Auto", "risk_band": "Unscored", "loans": 106, "defaults": 22, "principal": 1257435.0, "defaulted_principal": 295594.0}, {"origination_month": "2022-05", "purpose": "Business", "risk_band": "Unscored", "loans": 88, "defaults": 17, "principal": 1022710.0, "defaulted_principal": 204876.0}, {"origination_month": "2022-05", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 341, "defaults": 66, "principal": 3868453.0, "defaulted_principal": 874027.0}, {"origination_month": "2022-05", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 124, "defaults": 23, "principal": 1570788.0, "defaulted_principal": 375658.0}, {"origination_month": "2022-05", "purpose": "Personal", "risk_band": "Unscored", "loans": 217, "defaults": 28, "principal": 2643053.0, "defaulted_principal": 471051.0}, {"origination_month": "2022-06", "purpose": "Auto", "risk_band": "Unscored", "loans": 102, "defaults": 15, "principal": 1069324.0, "defaulted_principal": 175609.0}, {"origination_month": "2022-06", "purpose": "Business", "risk_band": "Unscored", "loans": 76, "defaults": 16, "principal": 990979.0, "defaulted_principal": 224628.0}, {"origination_month": "2022-06", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 318, "defaults": 44, "principal": 3601859.0, "defaulted_principal": 634492.0}, {"origination_month": "2022-06", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 133, "defaults": 30, "principal": 1373360.0, "defaulted_principal": 415552.0}, {"origination_month": "2022-06", "purpose": "Personal", "risk_band": "Unscored", "loans": 204, "defaults": 36, "principal": 2382585.0, "defaulted_principal": 523384.0}, {"origination_month": "2022-07", "purpose": "Auto", "risk_band": "Unscored", "loans": 114, "defaults": 21, "principal": 1452739.0, "defaulted_principal": 444948.0}, {"origination_month": "2022-07", "purpose": "Business", "risk_band": "Unscored", "loans": 66, "defaults": 11, "principal": 894767.0, "defaulted_principal": 250064.0}, {"origination_month": "2022-07", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 303, "defaults": 36, "principal": 3592736.0, "defaulted_principal": 546906.0}, {"origination_month": "2022-07", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 149, "defaults": 23, "principal": 1870811.0, "defaulted_principal": 416083.0}, {"origination_month": "2022-07", "purpose": "Personal", "risk_band": "Unscored", "loans": 202, "defaults": 32, "principal": 2421421.0, "defaulted_principal": 460412.0}, {"origination_month": "2022-08", "purpose": "Auto", "risk_band": "Unscored", "loans": 130, "defaults": 23, "principal": 1592585.0, "defaulted_principal": 397948.0}, {"origination_month": "2022-08", "purpose": "Business", "risk_band": "Unscored", "loans": 79, "defaults": 13, "principal": 994333.0, "defaulted_principal": 205208.0}, {"origination_month": "2022-08", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 302, "defaults": 52, "principal": 3504604.0, "defaulted_principal": 885164.0}, {"origination_month": "2022-08", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 128, "defaults": 16, "principal": 1679138.0, "defaulted_principal": 285091.0}, {"origination_month": "2022-08", "purpose": "Personal", "risk_band": "Unscored", "loans": 203, "defaults": 37, "principal": 2446194.0, "defaulted_principal": 687699.0}, {"origination_month": "2022-09", "purpose": "Auto", "risk_band": "Unscored", "loans": 118, "defaults": 23, "principal": 1385796.0, "defaulted_principal": 393027.0}, {"origination_month": "2022-09", "purpose": "Business", "risk_band": "Unscored", "loans": 74, "defaults": 12, "principal": 823907.0, "defaulted_principal": 167072.0}, {"origination_month": "2022-09", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 314, "defaults": 44, "principal": 3897363.0, "defaulted_principal": 722046.0}, {"origination_month": "2022-09", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 106, "defaults": 21, "principal": 1296950.0, "defaulted_principal": 325609.0}, {"origination_month": "2022-09", "purpose": "Personal", "risk_band": "Unscored", "loans": 186, "defaults": 19, "principal": 2289915.0, "defaulted_principal": 251940.0}, {"origination_month": "2022-10", "purpose": "Auto", "risk_band": "Unscored", "loans": 129, "defaults": 19, "principal": 1637667.0, "defaulted_principal": 252913.0}, {"origination_month": "2022-10", "purpose": "Business", "risk_band": "Unscored", "loans": 89, "defaults": 15, "principal": 1059316.0, "defaulted_principal": 201190.0}, {"origination_month": "2022-10", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 332, "defaults": 39, "principal": 4062450.0, "defaulted_principal": 665335.0}, {"origination_month": "2022-10", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 121, "defaults": 15, "principal": 1393435.0, "defaulted_principal": 180448.0}, {"origination_month": "2022-10", "purpose": "Personal", "risk_band": "Unscored", "loans": 212, "defaults": 38, "principal": 2978622.0, "defaulted_principal": 608293.0}, {"origination_month": "2022-11", "purpose": "Auto", "risk_band": "Unscored", "loans": 112, "defaults": 18, "principal": 1440921.0, "defaulted_principal": 308012.0}, {"origination_month": "2022-11", "purpose": "Business", "risk_band": "Unscored", "loans": 68, "defaults": 13, "principal": 707620.0, "defaulted_principal": 175059.0}, {"origination_month": "2022-11", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 312, "defaults": 51, "principal": 3776090.0, "defaulted_principal": 930289.0}, {"origination_month": "2022-11", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 113, "defaults": 16, "principal": 1195923.0, "defaulted_principal": 224724.0}, {"origination_month": "2022-11", "purpose": "Personal", "risk_band": "Unscored", "loans": 176, "defaults": 22, "principal": 2189907.0, "defaulted_principal": 417995.0}, {"origination_month": "2022-12", "purpose": "Auto", "risk_band": "Unscored", "loans": 123, "defaults": 17, "principal": 1522774.0, "defaulted_principal": 264799.0}, {"origination_month": "2022-12", "purpose": "Business", "risk_band": "Unscored", "loans": 77, "defaults": 10, "principal": 783754.0, "defaulted_principal": 97905.0}, {"origination_month": "2022-12", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 321, "defaults": 39, "principal": 3827715.0, "defaulted_principal": 632490.0}, {"origination_month": "2022-12", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 142, "defaults": 25, "principal": 1774523.0, "defaulted_principal": 397164.0}, {"origination_month": "2022-12", "purpose": "Personal", "risk_band": "Unscored", "loans": 202, "defaults": 29, "principal": 2354540.0, "defaulted_principal": 473617.0}, {"origination_month": "2023-01", "purpose": "Auto", "risk_band": "Unscored", "loans": 112, "defaults": 12, "principal": 1338630.0, "defaulted_principal": 217465.0}, {"origination_month": "2023-01", "purpose": "Business", "risk_band": "Unscored", "loans": 76, "defaults": 12, "principal": 900648.0, "defaulted_principal": 262846.0}, {"origination_month": "2023-01", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 327, "defaults": 58, "principal": 3892850.0, "defaulted_principal": 859925.0}, {"origination_month": "2023-01", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 124, "defaults": 27, "principal": 1451741.0, "defaulted_principal": 383766.0}, {"origination_month": "2023-01", "purpose": "Personal", "risk_band": "Unscored", "loans": 194, "defaults": 26, "principal": 2358425.0, "defaulted_principal": 424106.0}, {"origination_month": "2023-02", "purpose": "Auto", "risk_band": "Unscored", "loans": 112, "defaults": 16, "principal": 1279672.0, "defaulted_principal": 282492.0}, {"origination_month": "2023-02", "purpose": "Business", "risk_band": "Unscored", "loans": 73, "defaults": 10, "principal": 817141.0, "defaulted_principal": 136163.0}, {"origination_month": "2023-02", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 272, "defaults": 52, "principal": 3044431.0, "defaulted_principal": 869140.0}, {"origination_month": "2023-02", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 105, "defaults": 23, "principal": 1346621.0, "defaulted_principal": 323344.0}, {"origination_month": "2023-02", "purpose": "Personal", "risk_band": "Unscored", "loans": 164, "defaults": 22, "principal": 1826277.0, "defaulted_principal": 385358.0}, {"origination_month": "2023-03", "purpose": "Auto", "risk_band": "Unscored", "loans": 125, "defaults": 18, "principal": 1565228.0, "defaulted_principal": 353382.0}, {"origination_month": "2023-03", "purpose": "Business", "risk_band": "Unscored", "loans": 86, "defaults": 12, "principal": 990424.0, "defaulted_principal": 191275.0}, {"origination_month": "2023-03", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 317, "defaults": 47, "principal": 3748900.0, "defaulted_principal": 790577.0}, {"origination_month": "2023-03", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 132, "defaults": 26, "principal": 1665283.0, "defaulted_principal": 380759.0}, {"origination_month": "2023-03", "purpose": "Personal", "risk_band": "Unscored", "loans": 217, "defaults": 37, "principal": 2276278.0, "defaulted_principal": 561341.0}, {"origination_month": "2023-04", "purpose": "Auto", "risk_band": "Unscored", "loans": 108, "defaults": 13, "principal": 1411537.0, "defaulted_principal": 239516.0}, {"origination_month": "2023-04", "purpose": "Business", "risk_band": "Unscored", "loans": 84, "defaults": 13, "principal": 938729.0, "defaulted_principal": 154183.0}, {"origination_month": "2023-04", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 305, "defaults": 58, "principal": 3620915.0, "defaulted_principal": 914109.0}, {"origination_month": "2023-04", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 118, "defaults": 17, "principal": 1255764.0, "defaulted_principal": 221826.0}, {"origination_month": "2023-04", "purpose": "Personal", "risk_band": "Unscored", "loans": 232, "defaults": 41, "principal": 2895756.0, "defaulted_principal": 680646.0}, {"origination_month": "2023-05", "purpose": "Auto", "risk_band": "Unscored", "loans": 134, "defaults": 29, "principal": 1690426.0, "defaulted_principal": 422646.0}, {"origination_month": "2023-05", "purpose": "Business", "risk_band": "Unscored", "loans": 72, "defaults": 12, "principal": 799368.0, "defaulted_principal": 230954.0}, {"origination_month": "2023-05", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 292, "defaults": 41, "principal": 3452332.0, "defaulted_principal": 665936.0}, {"origination_month": "2023-05", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 130, "defaults": 14, "principal": 1620012.0, "defaulted_principal": 203174.0}, {"origination_month": "2023-05", "purpose": "Personal", "risk_band": "Unscored", "loans": 193, "defaults": 29, "principal": 2206206.0, "defaulted_principal": 362326.0}, {"origination_month": "2023-06", "purpose": "Auto", "risk_band": "Unscored", "loans": 115, "defaults": 17, "principal": 1310820.0, "defaulted_principal": 251013.0}, {"origination_month": "2023-06", "purpose": "Business", "risk_band": "Unscored", "loans": 56, "defaults": 7, "principal": 736865.0, "defaulted_principal": 141736.0}, {"origination_month": "2023-06", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 312, "defaults": 53, "principal": 3726653.0, "defaulted_principal": 686152.0}, {"origination_month": "2023-06", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 124, "defaults": 13, "principal": 1456131.0, "defaulted_principal": 235459.0}, {"origination_month": "2023-06", "purpose": "Personal", "risk_band": "Unscored", "loans": 225, "defaults": 39, "principal": 2747397.0, "defaulted_principal": 604486.0}, {"origination_month": "2023-07", "purpose": "Auto", "risk_band": "Unscored", "loans": 122, "defaults": 17, "principal": 1415468.0, "defaulted_principal": 311797.0}, {"origination_month": "2023-07", "purpose": "Business", "risk_band": "Unscored", "loans": 78, "defaults": 12, "principal": 861177.0, "defaulted_principal": 165072.0}, {"origination_month": "2023-07", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 325, "defaults": 49, "principal": 3840302.0, "defaulted_principal": 724616.0}, {"origination_month": "2023-07", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 122, "defaults": 22, "principal": 1410742.0, "defaulted_principal": 316811.0}, {"origination_month": "2023-07", "purpose": "Personal", "risk_band": "Unscored", "loans": 209, "defaults": 27, "principal": 2384182.0, "defaulted_principal": 353669.0}, {"origination_month": "2023-08", "purpose": "Auto", "risk_band": "Unscored", "loans": 125, "defaults": 18, "principal": 1470447.0, "defaulted_principal": 246477.0}, {"origination_month": "2023-08", "purpose": "Business", "risk_band": "Unscored", "loans": 77, "defaults": 14, "principal": 938970.0, "defaulted_principal": 198037.0}, {"origination_month": "2023-08", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 330, "defaults": 64, "principal": 4023341.0, "defaulted_principal": 1020229.0}, {"origination_month": "2023-08", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 114, "defaults": 20, "principal": 1447908.0, "defaulted_principal": 317358.0}, {"origination_month": "2023-08", "purpose": "Personal", "risk_band": "Unscored", "loans": 201, "defaults": 25, "principal": 2289598.0, "defaulted_principal": 420309.0}, {"origination_month": "2023-09", "purpose": "Auto", "risk_band": "Unscored", "loans": 98, "defaults": 17, "principal": 1216030.0, "defaulted_principal": 266042.0}, {"origination_month": "2023-09", "purpose": "Business", "risk_band": "Unscored", "loans": 77, "defaults": 11, "principal": 855650.0, "defaulted_principal": 118409.0}, {"origination_month": "2023-09", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 275, "defaults": 42, "principal": 3338850.0, "defaulted_principal": 724074.0}, {"origination_month": "2023-09", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 141, "defaults": 22, "principal": 1730203.0, "defaulted_principal": 368921.0}, {"origination_month": "2023-09", "purpose": "Personal", "risk_band": "Unscored", "loans": 239, "defaults": 41, "principal": 2988192.0, "defaulted_principal": 772267.0}, {"origination_month": "2023-10", "purpose": "Auto", "risk_band": "Unscored", "loans": 120, "defaults": 16, "principal": 1457970.0, "defaulted_principal": 229620.0}, {"origination_month": "2023-10", "purpose": "Business", "risk_band": "Unscored", "loans": 54, "defaults": 9, "principal": 637209.0, "defaulted_principal": 151571.0}, {"origination_month": "2023-10", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 318, "defaults": 62, "principal": 3852069.0, "defaulted_principal": 1088392.0}, {"origination_month": "2023-10", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 116, "defaults": 21, "principal": 1486089.0, "defaulted_principal": 275753.0}, {"origination_month": "2023-10", "purpose": "Personal", "risk_band": "Unscored", "loans": 201, "defaults": 31, "principal": 2210549.0, "defaulted_principal": 424108.0}, {"origination_month": "2023-11", "purpose": "Auto", "risk_band": "Unscored", "loans": 116, "defaults": 26, "principal": 1417832.0, "defaulted_principal": 351053.0}, {"origination_month": "2023-11", "purpose": "Business", "risk_band": "Unscored", "loans": 84, "defaults": 15, "principal": 1088899.0, "defaulted_principal": 265474.0}, {"origination_month": "2023-11", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 314, "defaults": 49, "principal": 3746533.0, "defaulted_principal": 729127.0}, {"origination_month": "2023-11", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 107, "defaults": 20, "principal": 1380615.0, "defaulted_principal": 318223.0}, {"origination_month": "2023-11", "purpose": "Personal", "risk_band": "Unscored", "loans": 175, "defaults": 31, "principal": 2247549.0, "defaulted_principal": 550510.0}, {"origination_month": "2023-12", "purpose": "Auto", "risk_band": "Unscored", "loans": 105, "defaults": 16, "principal": 1192133.0, "defaulted_principal": 182202.0}, {"origination_month": "2023-12", "purpose": "Business", "risk_band": "Unscored", "loans": 78, "defaults": 10, "principal": 823201.0, "defaulted_principal": 122096.0}, {"origination_month": "2023-12", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 348, "defaults": 49, "principal": 3801831.0, "defaulted_principal": 698097.0}, {"origination_month": "2023-12", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 136, "defaults": 18, "principal": 1721612.0, "defaulted_principal": 276453.0}, {"origination_month": "2023-12", "purpose": "Personal", "risk_band": "Unscored", "loans": 195, "defaults": 36, "principal": 2350801.0, "defaulted_principal": 635368.0}, {"origination_month": "2024-01", "purpose": "Auto", "risk_band": "Unscored", "loans": 133, "defaults": 25, "principal": 1684255.0, "defaulted_principal": 388748.0}, {"origination_month": "2024-01", "purpose": "Business", "risk_band": "Unscored", "loans": 75, "defaults": 13, "principal": 860733.0, "defaulted_principal": 154004.0}, {"origination_month": "2024-01", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 319, "defaults": 44, "principal": 3798022.0, "defaulted_principal": 738074.0}, {"origination_month": "2024-01", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 120, "defaults": 19, "principal": 1440030.0, "defaulted_principal": 292807.0}, {"origination_month": "2024-01", "purpose": "Personal", "risk_band": "Unscored", "loans": 218, "defaults": 38, "principal": 2803266.0, "defaulted_principal": 613414.0}, {"origination_month": "2024-02", "purpose": "Auto", "risk_band": "Unscored", "loans": 123, "defaults": 23, "principal": 1476548.0, "defaulted_principal": 352746.0}, {"origination_month": "2024-02", "purpose": "Business", "risk_band": "Unscored", "loans": 65, "defaults": 18, "principal": 819072.0, "defaulted_principal": 272751.0}, {"origination_month": "2024-02", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 325, "defaults": 43, "principal": 3845149.0, "defaulted_principal": 679058.0}, {"origination_month": "2024-02", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 130, "defaults": 20, "principal": 1689140.0, "defaulted_principal": 402109.0}, {"origination_month": "2024-02", "purpose": "Personal", "risk_band": "Unscored", "loans": 204, "defaults": 36, "principal": 2417683.0, "defaulted_principal": 576149.0}, {"origination_month": "2024-03", "purpose": "Auto", "risk_band": "Unscored", "loans": 109, "defaults": 23, "principal": 1301759.0, "defaulted_principal": 355347.0}, {"origination_month": "2024-03", "purpose": "Business", "risk_band": "Unscored", "loans": 76, "defaults": 19, "principal": 959967.0, "defaulted_principal": 342668.0}, {"origination_month": "2024-03", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 309, "defaults": 49, "principal": 3779759.0, "defaulted_principal": 821776.0}, {"origination_month": "2024-03", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 134, "defaults": 22, "principal": 1619492.0, "defaulted_principal": 335137.0}, {"origination_month": "2024-03", "purpose": "Personal", "risk_band": "Unscored", "loans": 240, "defaults": 50, "principal": 2886393.0, "defaulted_principal": 836439.0}, {"origination_month": "2024-04", "purpose": "Auto", "risk_band": "Unscored", "loans": 125, "defaults": 23, "principal": 1586900.0, "defaulted_principal": 388016.0}, {"origination_month": "2024-04", "purpose": "Business", "risk_band": "Unscored", "loans": 74, "defaults": 18, "principal": 955297.0, "defaulted_principal": 346881.0}, {"origination_month": "2024-04", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 298, "defaults": 51, "principal": 3843196.0, "defaulted_principal": 905922.0}, {"origination_month": "2024-04", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 112, "defaults": 18, "principal": 1280756.0, "defaulted_principal": 296127.0}, {"origination_month": "2024-04", "purpose": "Personal", "risk_band": "Unscored", "loans": 210, "defaults": 34, "principal": 2545289.0, "defaulted_principal": 545644.0}, {"origination_month": "2024-05", "purpose": "Auto", "risk_band": "Unscored", "loans": 103, "defaults": 23, "principal": 1468008.0, "defaulted_principal": 488865.0}, {"origination_month": "2024-05", "purpose": "Business", "risk_band": "Unscored", "loans": 81, "defaults": 12, "principal": 932457.0, "defaulted_principal": 166484.0}, {"origination_month": "2024-05", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 319, "defaults": 60, "principal": 3730131.0, "defaulted_principal": 897664.0}, {"origination_month": "2024-05", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 134, "defaults": 24, "principal": 1664532.0, "defaulted_principal": 366834.0}, {"origination_month": "2024-05", "purpose": "Personal", "risk_band": "Unscored", "loans": 186, "defaults": 25, "principal": 2436796.0, "defaulted_principal": 454292.0}, {"origination_month": "2024-06", "purpose": "Auto", "risk_band": "Unscored", "loans": 114, "defaults": 19, "principal": 1193821.0, "defaulted_principal": 300400.0}, {"origination_month": "2024-06", "purpose": "Business", "risk_band": "Unscored", "loans": 73, "defaults": 10, "principal": 851419.0, "defaulted_principal": 127491.0}, {"origination_month": "2024-06", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 301, "defaults": 50, "principal": 3625909.0, "defaulted_principal": 660577.0}, {"origination_month": "2024-06", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 106, "defaults": 19, "principal": 1423655.0, "defaulted_principal": 300607.0}, {"origination_month": "2024-06", "purpose": "Personal", "risk_band": "Unscored", "loans": 197, "defaults": 34, "principal": 2343685.0, "defaulted_principal": 483535.0}, {"origination_month": "2024-07", "purpose": "Auto", "risk_band": "Unscored", "loans": 125, "defaults": 24, "principal": 1356990.0, "defaulted_principal": 364513.0}, {"origination_month": "2024-07", "purpose": "Business", "risk_band": "Unscored", "loans": 68, "defaults": 11, "principal": 752940.0, "defaulted_principal": 148091.0}, {"origination_month": "2024-07", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 307, "defaults": 49, "principal": 4023091.0, "defaulted_principal": 776593.0}, {"origination_month": "2024-07", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 126, "defaults": 23, "principal": 1507664.0, "defaulted_principal": 343242.0}, {"origination_month": "2024-07", "purpose": "Personal", "risk_band": "Unscored", "loans": 195, "defaults": 31, "principal": 2468622.0, "defaulted_principal": 501106.0}, {"origination_month": "2024-08", "purpose": "Auto", "risk_band": "Unscored", "loans": 99, "defaults": 19, "principal": 1112394.0, "defaulted_principal": 281903.0}, {"origination_month": "2024-08", "purpose": "Business", "risk_band": "Unscored", "loans": 88, "defaults": 14, "principal": 1115260.0, "defaulted_principal": 266576.0}, {"origination_month": "2024-08", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 315, "defaults": 56, "principal": 3959087.0, "defaulted_principal": 862235.0}, {"origination_month": "2024-08", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 133, "defaults": 20, "principal": 1595271.0, "defaulted_principal": 299101.0}, {"origination_month": "2024-08", "purpose": "Personal", "risk_band": "Unscored", "loans": 202, "defaults": 30, "principal": 2552946.0, "defaulted_principal": 421355.0}, {"origination_month": "2024-09", "purpose": "Auto", "risk_band": "Unscored", "loans": 110, "defaults": 20, "principal": 1387064.0, "defaulted_principal": 330429.0}, {"origination_month": "2024-09", "purpose": "Business", "risk_band": "Unscored", "loans": 77, "defaults": 16, "principal": 900933.0, "defaulted_principal": 188017.0}, {"origination_month": "2024-09", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 339, "defaults": 49, "principal": 4116037.0, "defaulted_principal": 929742.0}, {"origination_month": "2024-09", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 112, "defaults": 17, "principal": 1178143.0, "defaulted_principal": 225905.0}, {"origination_month": "2024-09", "purpose": "Personal", "risk_band": "Unscored", "loans": 204, "defaults": 37, "principal": 2620843.0, "defaulted_principal": 694984.0}, {"origination_month": "2024-10", "purpose": "Auto", "risk_band": "Unscored", "loans": 117, "defaults": 19, "principal": 1428959.0, "defaulted_principal": 269609.0}, {"origination_month": "2024-10", "purpose": "Business", "risk_band": "Unscored", "loans": 75, "defaults": 14, "principal": 840927.0, "defaulted_principal": 216713.0}, {"origination_month": "2024-10", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 329, "defaults": 58, "principal": 4004959.0, "defaulted_principal": 870483.0}, {"origination_month": "2024-10", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 137, "defaults": 31, "principal": 1802591.0, "defaulted_principal": 566094.0}, {"origination_month": "2024-10", "purpose": "Personal", "risk_band": "Unscored", "loans": 211, "defaults": 45, "principal": 2401060.0, "defaulted_principal": 702693.0}, {"origination_month": "2024-11", "purpose": "Auto", "risk_band": "Unscored", "loans": 135, "defaults": 15, "principal": 1659905.0, "defaulted_principal": 202248.0}, {"origination_month": "2024-11", "purpose": "Business", "risk_band": "Unscored", "loans": 76, "defaults": 19, "principal": 865219.0, "defaulted_principal": 230976.0}, {"origination_month": "2024-11", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 318, "defaults": 49, "principal": 3937565.0, "defaulted_principal": 761238.0}, {"origination_month": "2024-11", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 103, "defaults": 20, "principal": 1267236.0, "defaulted_principal": 297391.0}, {"origination_month": "2024-11", "purpose": "Personal", "risk_band": "Unscored", "loans": 200, "defaults": 39, "principal": 2293083.0, "defaulted_principal": 538225.0}, {"origination_month": "2024-12", "purpose": "Auto", "risk_band": "Unscored", "loans": 134, "defaults": 19, "principal": 1438437.0, "defaulted_principal": 345020.0}, {"origination_month": "2024-12", "purpose": "Business", "risk_band": "Unscored", "loans": 73, "defaults": 13, "principal": 783944.0, "defaulted_principal": 170133.0}, {"origination_month": "2024-12", "purpose": "Debt consolidation", "risk_band": "Unscored", "loans": 349, "defaults": 63, "principal": 3987128.0, "defaulted_principal": 903107.0}, {"origination_month": "2024-12", "purpose": "Home improvement", "risk_band": "Unscored", "loans": 132, "defaults": 29, "principal": 1704567.0, "defaulted_principal": 420617.0}, {"origination_month": "2024-12", "purpose": "Personal", "risk_band": "Unscored", "loans": 227, "defaults": 41, "principal": 2783595.0, "defaulted_principal": 544064.0}, {"origination_month": "2025-01", "purpose": "Auto", "risk_band": "High", "loans": 19, "defaults": 13, "principal": 386509.0, "defaulted_principal": 277389.0}, {"origination_month": "2025-01", "purpose": "Auto", "risk_band": "Low", "loans": 97, "defaults": 3, "principal": 1125828.0, "defaulted_principal": 54606.0}, {"origination_month": "2025-01", "purpose": "Auto", "risk_band": "Medium", "loans": 12, "defaults": 5, "principal": 158632.0, "defaulted_principal": 61690.0}, {"origination_month": "2025-01", "purpose": "Business", "risk_band": "High", "loans": 15, "defaults": 12, "principal": 209584.0, "defaulted_principal": 159234.0}, {"origination_month": "2025-01", "purpose": "Business", "risk_band": "Low", "loans": 51, "defaults": 2, "principal": 481515.0, "defaulted_principal": 33535.0}, {"origination_month": "2025-01", "purpose": "Business", "risk_band": "Medium", "loans": 12, "defaults": 3, "principal": 178081.0, "defaulted_principal": 41332.0}, {"origination_month": "2025-01", "purpose": "Debt consolidation", "risk_band": "High", "loans": 68, "defaults": 49, "principal": 1032469.0, "defaulted_principal": 762120.0}, {"origination_month": "2025-01", "purpose": "Debt consolidation", "risk_band": "Low", "loans": 227, "defaults": 8, "principal": 2454634.0, "defaulted_principal": 103377.0}, {"origination_month": "2025-01", "purpose": "Debt consolidation", "risk_band": "Medium", "loans": 42, "defaults": 14, "principal": 580311.0, "defaulted_principal": 213203.0}, {"origination_month": "2025-01", "purpose": "Home improvement", "risk_band": "High", "loans": 27, "defaults": 20, "principal": 372141.0, "defaulted_principal": 272166.0}, {"origination_month": "2025-01", "purpose": "Home improvement", "risk_band": "Low", "loans": 89, "defaults": 0, "principal": 931633.0, "defaulted_principal": 0.0}, {"origination_month": "2025-01", "purpose": "Home improvement", "risk_band": "Medium", "loans": 17, "defaults": 4, "principal": 255246.0, "defaulted_principal": 36992.0}, {"origination_month": "2025-01", "purpose": "Personal", "risk_band": "High", "loans": 35, "defaults": 30, "principal": 516425.0, "defaulted_principal": 417824.0}, {"origination_month": "2025-01", "purpose": "Personal", "risk_band": "Low", "loans": 153, "defaults": 2, "principal": 1795133.0, "defaulted_principal": 20142.0}, {"origination_month": "2025-01", "purpose": "Personal", "risk_band": "Medium", "loans": 29, "defaults": 13, "principal": 416367.0, "defaulted_principal": 182541.0}, {"origination_month": "2025-02", "purpose": "Auto", "risk_band": "High", "loans": 16, "defaults": 13, "principal": 263718.0, "defaulted_principal": 202222.0}, {"origination_month": "2025-02", "purpose": "Auto", "risk_band": "Low", "loans": 73, "defaults": 1, "principal": 718662.0, "defaulted_principal": 12650.0}, {"origination_month": "2025-02", "purpose": "Auto", "risk_band": "Medium", "loans": 17, "defaults": 5, "principal": 305063.0, "defaulted_principal": 89060.0}, {"origination_month": "2025-02", "purpose": "Business", "risk_band": "High", "loans": 11, "defaults": 10, "principal": 112856.0, "defaulted_principal": 103827.0}, {"origination_month": "2025-02", "purpose": "Business", "risk_band": "Low", "loans": 45, "defaults": 1, "principal": 445851.0, "defaulted_principal": 8816.0}, {"origination_month": "2025-02", "purpose": "Business", "risk_band": "Medium", "loans": 8, "defaults": 1, "principal": 111142.0, "defaulted_principal": 18859.0}, {"origination_month": "2025-02", "purpose": "Debt consolidation", "risk_band": "High", "loans": 54, "defaults": 41, "principal": 961147.0, "defaulted_principal": 792471.0}, {"origination_month": "2025-02", "purpose": "Debt consolidation", "risk_band": "Low", "loans": 213, "defaults": 2, "principal": 2268078.0, "defaulted_principal": 18485.0}, {"origination_month": "2025-02", "purpose": "Debt consolidation", "risk_band": "Medium", "loans": 38, "defaults": 12, "principal": 581297.0, "defaulted_principal": 182745.0}, {"origination_month": "2025-02", "purpose": "Home improvement", "risk_band": "High", "loans": 19, "defaults": 18, "principal": 296685.0, "defaulted_principal": 280793.0}, {"origination_month": "2025-02", "purpose": "Home improvement", "risk_band": "Low", "loans": 79, "defaults": 5, "principal": 904438.0, "defaulted_principal": 41809.0}, {"origination_month": "2025-02", "purpose": "Home improvement", "risk_band": "Medium", "loans": 15, "defaults": 4, "principal": 219043.0, "defaulted_principal": 51209.0}, {"origination_month": "2025-02", "purpose": "Personal", "risk_band": "High", "loans": 26, "defaults": 20, "principal": 460415.0, "defaulted_principal": 395399.0}, {"origination_month": "2025-02", "purpose": "Personal", "risk_band": "Low", "loans": 112, "defaults": 6, "principal": 1154511.0, "defaulted_principal": 70475.0}, {"origination_month": "2025-02", "purpose": "Personal", "risk_band": "Medium", "loans": 26, "defaults": 4, "principal": 271167.0, "defaulted_principal": 39596.0}, {"origination_month": "2025-03", "purpose": "Auto", "risk_band": "High", "loans": 23, "defaults": 17, "principal": 358752.0, "defaulted_principal": 272878.0}, {"origination_month": "2025-03", "purpose": "Auto", "risk_band": "Low", "loans": 87, "defaults": 1, "principal": 893170.0, "defaulted_principal": 23229.0}, {"origination_month": "2025-03", "purpose": "Auto", "risk_band": "Medium", "loans": 9, "defaults": 2, "principal": 112443.0, "defaulted_principal": 46118.0}, {"origination_month": "2025-03", "purpose": "Business", "risk_band": "High", "loans": 14, "defaults": 12, "principal": 195425.0, "defaulted_principal": 183250.0}, {"origination_month": "2025-03", "purpose": "Business", "risk_band": "Low", "loans": 65, "defaults": 3, "principal": 788383.0, "defaulted_principal": 18999.0}, {"origination_month": "2025-03", "purpose": "Business", "risk_band": "Medium", "loans": 13, "defaults": 6, "principal": 129948.0, "defaulted_principal": 70685.0}, {"origination_month": "2025-03", "purpose": "Debt consolidation", "risk_band": "High", "loans": 61, "defaults": 46, "principal": 1058663.0, "defaulted_principal": 747487.0}, {"origination_month": "2025-03", "purpose": "Debt consolidation", "risk_band": "Low", "loans": 209, "defaults": 6, "principal": 2302060.0, "defaulted_principal": 76853.0}, {"origination_month": "2025-03", "purpose": "Debt consolidation", "risk_band": "Medium", "loans": 43, "defaults": 12, "principal": 572496.0, "defaulted_principal": 152527.0}, {"origination_month": "2025-03", "purpose": "Home improvement", "risk_band": "High", "loans": 32, "defaults": 23, "principal": 639118.0, "defaulted_principal": 465612.0}, {"origination_month": "2025-03", "purpose": "Home improvement", "risk_band": "Low", "loans": 102, "defaults": 1, "principal": 1013781.0, "defaulted_principal": 8052.0}, {"origination_month": "2025-03", "purpose": "Home improvement", "risk_band": "Medium", "loans": 19, "defaults": 2, "principal": 263226.0, "defaulted_principal": 22644.0}, {"origination_month": "2025-03", "purpose": "Personal", "risk_band": "High", "loans": 40, "defaults": 26, "principal": 572452.0, "defaulted_principal": 395307.0}, {"origination_month": "2025-03", "purpose": "Personal", "risk_band": "Low", "loans": 143, "defaults": 4, "principal": 1478341.0, "defaulted_principal": 29105.0}, {"origination_month": "2025-03", "purpose": "Personal", "risk_band": "Medium", "loans": 26, "defaults": 7, "principal": 343456.0, "defaulted_principal": 116920.0}, {"origination_month": "2025-04", "purpose": "Auto", "risk_band": "High", "loans": 21, "defaults": 14, "principal": 329174.0, "defaulted_principal": 258371.0}, {"origination_month": "2025-04", "purpose": "Auto", "risk_band": "Low", "loans": 77, "defaults": 0, "principal": 811440.0, "defaulted_principal": 0.0}, {"origination_month": "2025-04", "purpose": "Auto", "risk_band": "Medium", "loans": 14, "defaults": 4, "principal": 200555.0, "defaulted_principal": 37200.0}, {"origination_month": "2025-04", "purpose": "Business", "risk_band": "High", "loans": 17, "defaults": 11, "principal": 211879.0, "defaulted_principal": 133100.0}, {"origination_month": "2025-04", "purpose": "Business", "risk_band": "Low", "loans": 48, "defaults": 1, "principal": 468017.0, "defaulted_principal": 12129.0}, {"origination_month": "2025-04", "purpose": "Business", "risk_band": "Medium", "loans": 3, "defaults": 3, "principal": 51005.0, "defaulted_principal": 51005.0}, {"origination_month": "2025-04", "purpose": "Debt consolidation", "risk_band": "High", "loans": 44, "defaults": 32, "principal": 738785.0, "defaulted_principal": 593182.0}, {"origination_month": "2025-04", "purpose": "Debt consolidation", "risk_band": "Low", "loans": 231, "defaults": 8, "principal": 2524388.0, "defaulted_principal": 155668.0}, {"origination_month": "2025-04", "purpose": "Debt consolidation", "risk_band": "Medium", "loans": 42, "defaults": 9, "principal": 616926.0, "defaulted_principal": 135366.0}, {"origination_month": "2025-04", "purpose": "Home improvement", "risk_band": "High", "loans": 15, "defaults": 13, "principal": 236843.0, "defaulted_principal": 210121.0}, {"origination_month": "2025-04", "purpose": "Home improvement", "risk_band": "Low", "loans": 78, "defaults": 0, "principal": 964454.0, "defaulted_principal": 0.0}, {"origination_month": "2025-04", "purpose": "Home improvement", "risk_band": "Medium", "loans": 21, "defaults": 4, "principal": 341954.0, "defaulted_principal": 64180.0}, {"origination_month": "2025-04", "purpose": "Personal", "risk_band": "High", "loans": 35, "defaults": 22, "principal": 637105.0, "defaulted_principal": 477866.0}, {"origination_month": "2025-04", "purpose": "Personal", "risk_band": "Low", "loans": 136, "defaults": 3, "principal": 1503118.0, "defaulted_principal": 39171.0}, {"origination_month": "2025-04", "purpose": "Personal", "risk_band": "Medium", "loans": 20, "defaults": 6, "principal": 322668.0, "defaulted_principal": 107050.0}, {"origination_month": "2025-05", "purpose": "Auto", "risk_band": "High", "loans": 22, "defaults": 13, "principal": 319991.0, "defaulted_principal": 233949.0}, {"origination_month": "2025-05", "purpose": "Auto", "risk_band": "Low", "loans": 73, "defaults": 1, "principal": 778697.0, "defaulted_principal": 6426.0}, {"origination_month": "2025-05", "purpose": "Auto", "risk_band": "Medium", "loans": 14, "defaults": 3, "principal": 191023.0, "defaulted_principal": 38473.0}, {"origination_month": "2025-05", "purpose": "Business", "risk_band": "High", "loans": 16, "defaults": 12, "principal": 199252.0, "defaulted_principal": 149405.0}, {"origination_month": "2025-05", "purpose": "Business", "risk_band": "Low", "loans": 67, "defaults": 1, "principal": 687116.0, "defaulted_principal": 13476.0}, {"origination_month": "2025-05", "purpose": "Business", "risk_band": "Medium", "loans": 13, "defaults": 3, "principal": 128779.0, "defaulted_principal": 17905.0}, {"origination_month": "2025-05", "purpose": "Debt consolidation", "risk_band": "High", "loans": 59, "defaults": 44, "principal": 844397.0, "defaulted_principal": 624835.0}, {"origination_month": "2025-05", "purpose": "Debt consolidation", "risk_band": "Low", "loans": 232, "defaults": 7, "principal": 2521242.0, "defaulted_principal": 120000.0}, {"origination_month": "2025-05", "purpose": "Debt consolidation", "risk_band": "Medium", "loans": 35, "defaults": 10, "principal": 475796.0, "defaulted_principal": 134773.0}, {"origination_month": "2025-05", "purpose": "Home improvement", "risk_band": "High", "loans": 26, "defaults": 21, "principal": 525704.0, "defaulted_principal": 436304.0}, {"origination_month": "2025-05", "purpose": "Home improvement", "risk_band": "Low", "loans": 95, "defaults": 0, "principal": 1112351.0, "defaulted_principal": 0.0}, {"origination_month": "2025-05", "purpose": "Home improvement", "risk_band": "Medium", "loans": 30, "defaults": 1, "principal": 419833.0, "defaulted_principal": 13374.0}, {"origination_month": "2025-05", "purpose": "Personal", "risk_band": "High", "loans": 39, "defaults": 25, "principal": 652957.0, "defaulted_principal": 458773.0}, {"origination_month": "2025-05", "purpose": "Personal", "risk_band": "Low", "loans": 146, "defaults": 4, "principal": 1700367.0, "defaulted_principal": 66808.0}, {"origination_month": "2025-05", "purpose": "Personal", "risk_band": "Medium", "loans": 31, "defaults": 8, "principal": 461233.0, "defaulted_principal": 94117.0}, {"origination_month": "2025-06", "purpose": "Auto", "risk_band": "High", "loans": 11, "defaults": 7, "principal": 179920.0, "defaulted_principal": 128236.0}, {"origination_month": "2025-06", "purpose": "Auto", "risk_band": "Low", "loans": 80, "defaults": 3, "principal": 871615.0, "defaulted_principal": 63115.0}, {"origination_month": "2025-06", "purpose": "Auto", "risk_band": "Medium", "loans": 18, "defaults": 5, "principal": 207530.0, "defaulted_principal": 46050.0}, {"origination_month": "2025-06", "purpose": "Business", "risk_band": "High", "loans": 17, "defaults": 10, "principal": 213040.0, "defaulted_principal": 122550.0}, {"origination_month": "2025-06", "purpose": "Business", "risk_band": "Low", "loans": 52, "defaults": 2, "principal": 599103.0, "defaulted_principal": 28052.0}, {"origination_month": "2025-06", "purpose": "Business", "risk_band": "Medium", "loans": 14, "defaults": 8, "principal": 197723.0, "defaulted_principal": 112556.0}, {"origination_month": "2025-06", "purpose": "Debt consolidation", "risk_band": "High", "loans": 55, "defaults": 40, "principal": 855755.0, "defaulted_principal": 612252.0}, {"origination_month": "2025-06", "purpose": "Debt consolidation", "risk_band": "Low", "loans": 216, "defaults": 3, "principal": 2307309.0, "defaulted_principal": 43220.0}, {"origination_month": "2025-06", "purpose": "Debt consolidation", "risk_band": "Medium", "loans": 31, "defaults": 7, "principal": 356612.0, "defaulted_principal": 88285.0}, {"origination_month": "2025-06", "purpose": "Home improvement", "risk_band": "High", "loans": 20, "defaults": 13, "principal": 381591.0, "defaulted_principal": 238355.0}, {"origination_month": "2025-06", "purpose": "Home improvement", "risk_band": "Low", "loans": 81, "defaults": 1, "principal": 874763.0, "defaulted_principal": 13778.0}, {"origination_month": "2025-06", "purpose": "Home improvement", "risk_band": "Medium", "loans": 16, "defaults": 4, "principal": 181928.0, "defaulted_principal": 55709.0}, {"origination_month": "2025-06", "purpose": "Personal", "risk_band": "High", "loans": 37, "defaults": 27, "principal": 619199.0, "defaulted_principal": 478939.0}, {"origination_month": "2025-06", "purpose": "Personal", "risk_band": "Low", "loans": 129, "defaults": 2, "principal": 1487453.0, "defaulted_principal": 11038.0}, {"origination_month": "2025-06", "purpose": "Personal", "risk_band": "Medium", "loans": 22, "defaults": 9, "principal": 336991.0, "defaulted_principal": 178439.0}, {"origination_month": "2025-07", "purpose": "Auto", "risk_band": "High", "loans": 15, "defaults": 12, "principal": 199693.0, "defaulted_principal": 167011.0}, {"origination_month": "2025-07", "purpose": "Auto", "risk_band": "Low", "loans": 85, "defaults": 1, "principal": 937183.0, "defaulted_principal": 13847.0}, {"origination_month": "2025-07", "purpose": "Auto", "risk_band": "Medium", "loans": 15, "defaults": 4, "principal": 151764.0, "defaulted_principal": 29656.0}, {"origination_month": "2025-07", "purpose": "Business", "risk_band": "High", "loans": 13, "defaults": 11, "principal": 260557.0, "defaulted_principal": 243933.0}, {"origination_month": "2025-07", "purpose": "Business", "risk_band": "Low", "loans": 46, "defaults": 1, "principal": 453276.0, "defaulted_principal": 5984.0}, {"origination_month": "2025-07", "purpose": "Business", "risk_band": "Medium", "loans": 10, "defaults": 1, "principal": 106582.0, "defaulted_principal": 17210.0}, {"origination_month": "2025-07", "purpose": "Debt consolidation", "risk_band": "High", "loans": 61, "defaults": 42, "principal": 886884.0, "defaulted_principal": 597097.0}, {"origination_month": "2025-07", "purpose": "Debt consolidation", "risk_band": "Low", "loans": 224, "defaults": 5, "principal": 2446474.0, "defaulted_principal": 62739.0}, {"origination_month": "2025-07", "purpose": "Debt consolidation", "risk_band": "Medium", "loans": 44, "defaults": 12, "principal": 570616.0, "defaulted_principal": 206353.0}, {"origination_month": "2025-07", "purpose": "Home improvement", "risk_band": "High", "loans": 12, "defaults": 8, "principal": 211269.0, "defaulted_principal": 127763.0}, {"origination_month": "2025-07", "purpose": "Home improvement", "risk_band": "Low", "loans": 82, "defaults": 4, "principal": 800312.0, "defaulted_principal": 52107.0}, {"origination_month": "2025-07", "purpose": "Home improvement", "risk_band": "Medium", "loans": 23, "defaults": 9, "principal": 335730.0, "defaulted_principal": 96328.0}, {"origination_month": "2025-07", "purpose": "Personal", "risk_band": "High", "loans": 47, "defaults": 31, "principal": 838814.0, "defaulted_principal": 566700.0}, {"origination_month": "2025-07", "purpose": "Personal", "risk_band": "Low", "loans": 147, "defaults": 1, "principal": 1623236.0, "defaulted_principal": 26729.0}, {"origination_month": "2025-07", "purpose": "Personal", "risk_band": "Medium", "loans": 16, "defaults": 1, "principal": 182212.0, "defaulted_principal": 8175.0}, {"origination_month": "2025-08", "purpose": "Auto", "risk_band": "High", "loans": 23, "defaults": 18, "principal": 337040.0, "defaulted_principal": 270365.0}, {"origination_month": "2025-08", "purpose": "Auto", "risk_band": "Low", "loans": 74, "defaults": 2, "principal": 745649.0, "defaulted_principal": 22850.0}, {"origination_month": "2025-08", "purpose": "Auto", "risk_band": "Medium", "loans": 13, "defaults": 4, "principal": 220752.0, "defaulted_principal": 72945.0}, {"origination_month": "2025-08", "purpose": "Business", "risk_band": "High", "loans": 16, "defaults": 10, "principal": 215855.0, "defaulted_principal": 121118.0}, {"origination_month": "2025-08", "purpose": "Business", "risk_band": "Low", "loans": 57, "defaults": 0, "principal": 534424.0, "defaulted_principal": 0.0}, {"origination_month": "2025-08", "purpose": "Business", "risk_band": "Medium", "loans": 7, "defaults": 3, "principal": 105447.0, "defaulted_principal": 32853.0}, {"origination_month": "2025-08", "purpose": "Debt consolidation", "risk_band": "High", "loans": 53, "defaults": 39, "principal": 1133186.0, "defaulted_principal": 798497.0}, {"origination_month": "2025-08", "purpose": "Debt consolidation", "risk_band": "Low", "loans": 238, "defaults": 6, "principal": 2483324.0, "defaulted_principal": 62095.0}, {"origination_month": "2025-08", "purpose": "Debt consolidation", "risk_band": "Medium", "loans": 35, "defaults": 7, "principal": 470745.0, "defaulted_principal": 77877.0}, {"origination_month": "2025-08", "purpose": "Home improvement", "risk_band": "High", "loans": 30, "defaults": 15, "principal": 526351.0, "defaulted_principal": 288497.0}, {"origination_month": "2025-08", "purpose": "Home improvement", "risk_band": "Low", "loans": 85, "defaults": 1, "principal": 803192.0, "defaulted_principal": 18356.0}, {"origination_month": "2025-08", "purpose": "Home improvement", "risk_band": "Medium", "loans": 8, "defaults": 4, "principal": 118155.0, "defaulted_principal": 56903.0}, {"origination_month": "2025-08", "purpose": "Personal", "risk_band": "High", "loans": 36, "defaults": 27, "principal": 584844.0, "defaulted_principal": 409790.0}, {"origination_month": "2025-08", "purpose": "Personal", "risk_band": "Low", "loans": 144, "defaults": 4, "principal": 1754569.0, "defaulted_principal": 86791.0}, {"origination_month": "2025-08", "purpose": "Personal", "risk_band": "Medium", "loans": 20, "defaults": 6, "principal": 246916.0, "defaulted_principal": 75001.0}, {"origination_month": "2025-09", "purpose": "Auto", "risk_band": "High", "loans": 18, "defaults": 14, "principal": 268356.0, "defaulted_principal": 220571.0}, {"origination_month": "2025-09", "purpose": "Auto", "risk_band": "Low", "loans": 80, "defaults": 3, "principal": 866927.0, "defaulted_principal": 19597.0}, {"origination_month": "2025-09", "purpose": "Auto", "risk_band": "Medium", "loans": 14, "defaults": 7, "principal": 235372.0, "defaulted_principal": 128694.0}, {"origination_month": "2025-09", "purpose": "Business", "risk_band": "High", "loans": 17, "defaults": 16, "principal": 281299.0, "defaulted_principal": 227653.0}, {"origination_month": "2025-09", "purpose": "Business", "risk_band": "Low", "loans": 44, "defaults": 2, "principal": 419733.0, "defaulted_principal": 17534.0}, {"origination_month": "2025-09", "purpose": "Business", "risk_band": "Medium", "loans": 7, "defaults": 2, "principal": 72255.0, "defaulted_principal": 25879.0}, {"origination_month": "2025-09", "purpose": "Debt consolidation", "risk_band": "High", "loans": 48, "defaults": 33, "principal": 682222.0, "defaulted_principal": 479762.0}, {"origination_month": "2025-09", "purpose": "Debt consolidation", "risk_band": "Low", "loans": 225, "defaults": 4, "principal": 2532006.0, "defaulted_principal": 34535.0}, {"origination_month": "2025-09", "purpose": "Debt consolidation", "risk_band": "Medium", "loans": 33, "defaults": 7, "principal": 578990.0, "defaulted_principal": 177008.0}, {"origination_month": "2025-09", "purpose": "Home improvement", "risk_band": "High", "loans": 29, "defaults": 23, "principal": 545028.0, "defaulted_principal": 418727.0}, {"origination_month": "2025-09", "purpose": "Home improvement", "risk_band": "Low", "loans": 103, "defaults": 4, "principal": 1091589.0, "defaulted_principal": 51476.0}, {"origination_month": "2025-09", "purpose": "Home improvement", "risk_band": "Medium", "loans": 13, "defaults": 1, "principal": 172427.0, "defaulted_principal": 14402.0}, {"origination_month": "2025-09", "purpose": "Personal", "risk_band": "High", "loans": 30, "defaults": 22, "principal": 441944.0, "defaulted_principal": 350248.0}, {"origination_month": "2025-09", "purpose": "Personal", "risk_band": "Low", "loans": 137, "defaults": 5, "principal": 1389198.0, "defaulted_principal": 87926.0}, {"origination_month": "2025-09", "purpose": "Personal", "risk_band": "Medium", "loans": 32, "defaults": 10, "principal": 359317.0, "defaulted_principal": 95501.0}, {"origination_month": "2025-10", "purpose": "Auto", "risk_band": "High", "loans": 13, "defaults": 10, "principal": 210265.0, "defaulted_principal": 169564.0}, {"origination_month": "2025-10", "purpose": "Auto", "risk_band": "Low", "loans": 83, "defaults": 0, "principal": 918404.0, "defaulted_principal": 0.0}, {"origination_month": "2025-10", "purpose": "Auto", "risk_band": "Medium", "loans": 21, "defaults": 7, "principal": 314686.0, "defaulted_principal": 100399.0}, {"origination_month": "2025-10", "purpose": "Business", "risk_band": "High", "loans": 12, "defaults": 9, "principal": 165714.0, "defaulted_principal": 119918.0}, {"origination_month": "2025-10", "purpose": "Business", "risk_band": "Low", "loans": 53, "defaults": 0, "principal": 613397.0, "defaulted_principal": 0.0}, {"origination_month": "2025-10", "purpose": "Business", "risk_band": "Medium", "loans": 11, "defaults": 2, "principal": 134911.0, "defaulted_principal": 14967.0}, {"origination_month": "2025-10", "purpose": "Debt consolidation", "risk_band": "High", "loans": 53, "defaults": 39, "principal": 924708.0, "defaulted_principal": 683537.0}, {"origination_month": "2025-10", "purpose": "Debt consolidation", "risk_band": "Low", "loans": 237, "defaults": 3, "principal": 2439136.0, "defaulted_principal": 35064.0}, {"origination_month": "2025-10", "purpose": "Debt consolidation", "risk_band": "Medium", "loans": 34, "defaults": 8, "principal": 419623.0, "defaulted_principal": 63150.0}, {"origination_month": "2025-10", "purpose": "Home improvement", "risk_band": "High", "loans": 15, "defaults": 12, "principal": 285447.0, "defaulted_principal": 204721.0}, {"origination_month": "2025-10", "purpose": "Home improvement", "risk_band": "Low", "loans": 92, "defaults": 4, "principal": 981382.0, "defaulted_principal": 50528.0}, {"origination_month": "2025-10", "purpose": "Home improvement", "risk_band": "Medium", "loans": 18, "defaults": 5, "principal": 183230.0, "defaulted_principal": 51244.0}, {"origination_month": "2025-10", "purpose": "Personal", "risk_band": "High", "loans": 33, "defaults": 20, "principal": 534422.0, "defaulted_principal": 321737.0}, {"origination_month": "2025-10", "purpose": "Personal", "risk_band": "Low", "loans": 137, "defaults": 3, "principal": 1488089.0, "defaulted_principal": 43740.0}, {"origination_month": "2025-10", "purpose": "Personal", "risk_band": "Medium", "loans": 21, "defaults": 5, "principal": 295753.0, "defaulted_principal": 50097.0}, {"origination_month": "2025-11", "purpose": "Auto", "risk_band": "High", "loans": 18, "defaults": 12, "principal": 261948.0, "defaulted_principal": 181300.0}, {"origination_month": "2025-11", "purpose": "Auto", "risk_band": "Low", "loans": 79, "defaults": 3, "principal": 908713.0, "defaulted_principal": 56080.0}, {"origination_month": "2025-11", "purpose": "Auto", "risk_band": "Medium", "loans": 15, "defaults": 0, "principal": 180513.0, "defaulted_principal": 0.0}, {"origination_month": "2025-11", "purpose": "Business", "risk_band": "High", "loans": 15, "defaults": 8, "principal": 176386.0, "defaulted_principal": 85741.0}, {"origination_month": "2025-11", "purpose": "Business", "risk_band": "Low", "loans": 58, "defaults": 2, "principal": 648813.0, "defaulted_principal": 39414.0}, {"origination_month": "2025-11", "purpose": "Business", "risk_band": "Medium", "loans": 9, "defaults": 0, "principal": 71786.0, "defaulted_principal": 0.0}, {"origination_month": "2025-11", "purpose": "Debt consolidation", "risk_band": "High", "loans": 55, "defaults": 38, "principal": 858577.0, "defaulted_principal": 577984.0}, {"origination_month": "2025-11", "purpose": "Debt consolidation", "risk_band": "Low", "loans": 238, "defaults": 8, "principal": 2503294.0, "defaulted_principal": 146985.0}, {"origination_month": "2025-11", "purpose": "Debt consolidation", "risk_band": "Medium", "loans": 36, "defaults": 5, "principal": 491196.0, "defaulted_principal": 71632.0}, {"origination_month": "2025-11", "purpose": "Home improvement", "risk_band": "High", "loans": 22, "defaults": 20, "principal": 359167.0, "defaulted_principal": 343024.0}, {"origination_month": "2025-11", "purpose": "Home improvement", "risk_band": "Low", "loans": 85, "defaults": 3, "principal": 1014135.0, "defaulted_principal": 56587.0}, {"origination_month": "2025-11", "purpose": "Home improvement", "risk_band": "Medium", "loans": 17, "defaults": 5, "principal": 235665.0, "defaulted_principal": 39093.0}, {"origination_month": "2025-11", "purpose": "Personal", "risk_band": "High", "loans": 30, "defaults": 24, "principal": 575423.0, "defaulted_principal": 496353.0}, {"origination_month": "2025-11", "purpose": "Personal", "risk_band": "Low", "loans": 123, "defaults": 3, "principal": 1480058.0, "defaulted_principal": 41287.0}, {"origination_month": "2025-11", "purpose": "Personal", "risk_band": "Medium", "loans": 30, "defaults": 4, "principal": 511191.0, "defaulted_principal": 81972.0}, {"origination_month": "2025-12", "purpose": "Auto", "risk_band": "High", "loans": 21, "defaults": 17, "principal": 344978.0, "defaulted_principal": 273485.0}, {"origination_month": "2025-12", "purpose": "Auto", "risk_band": "Low", "loans": 86, "defaults": 0, "principal": 927367.0, "defaulted_principal": 0.0}, {"origination_month": "2025-12", "purpose": "Auto", "risk_band": "Medium", "loans": 12, "defaults": 1, "principal": 182749.0, "defaulted_principal": 19876.0}, {"origination_month": "2025-12", "purpose": "Business", "risk_band": "High", "loans": 19, "defaults": 15, "principal": 282540.0, "defaulted_principal": 237351.0}, {"origination_month": "2025-12", "purpose": "Business", "risk_band": "Low", "loans": 55, "defaults": 3, "principal": 707253.0, "defaulted_principal": 56709.0}, {"origination_month": "2025-12", "purpose": "Business", "risk_band": "Medium", "loans": 22, "defaults": 5, "principal": 263833.0, "defaulted_principal": 61778.0}, {"origination_month": "2025-12", "purpose": "Debt consolidation", "risk_band": "High", "loans": 50, "defaults": 38, "principal": 649857.0, "defaulted_principal": 479173.0}, {"origination_month": "2025-12", "purpose": "Debt consolidation", "risk_band": "Low", "loans": 235, "defaults": 7, "principal": 2540695.0, "defaulted_principal": 95057.0}, {"origination_month": "2025-12", "purpose": "Debt consolidation", "risk_band": "Medium", "loans": 43, "defaults": 9, "principal": 572224.0, "defaulted_principal": 79456.0}, {"origination_month": "2025-12", "purpose": "Home improvement", "risk_band": "High", "loans": 30, "defaults": 21, "principal": 419282.0, "defaulted_principal": 288850.0}, {"origination_month": "2025-12", "purpose": "Home improvement", "risk_band": "Low", "loans": 89, "defaults": 2, "principal": 1059505.0, "defaulted_principal": 16164.0}, {"origination_month": "2025-12", "purpose": "Home improvement", "risk_band": "Medium", "loans": 19, "defaults": 5, "principal": 382793.0, "defaulted_principal": 80008.0}, {"origination_month": "2025-12", "purpose": "Personal", "risk_band": "High", "loans": 41, "defaults": 34, "principal": 707295.0, "defaulted_principal": 633802.0}, {"origination_month": "2025-12", "purpose": "Personal", "risk_band": "Low", "loans": 156, "defaults": 1, "principal": 1698082.0, "defaulted_principal": 15843.0}, {"origination_month": "2025-12", "purpose": "Personal", "risk_band": "Medium", "loans": 21, "defaults": 5, "principal": 286876.0, "defaulted_principal": 81016.0}], "report": {"selected_model": "Logistic regression", "threshold": 0.31614783700107435, "results": {"Logistic regression": {"threshold": 0.31614783700107435, "validation": {"accuracy": 0.9029519202290454, "roc_auc": 0.9385461960150729, "precision": 0.7173544375353307, "recall": 0.7243150684931506, "f1": 0.72081794944618, "average_precision": 0.8025076177281114}, "test": {"accuracy": 0.9064449064449065, "roc_auc": 0.9438946269692629, "precision": 0.7448680351906158, "recall": 0.7134831460674157, "f1": 0.7288378766140603, "average_precision": 0.8155543725637823}}, "Gradient boosting": {"threshold": 0.28427146976316264, "validation": {"accuracy": 0.8992990423536381, "roc_auc": 0.9373270023978463, "precision": 0.6936507936507936, "recall": 0.7482876712328768, "f1": 0.7199341021416804, "average_precision": 0.7992869939112873}, "test": {"accuracy": 0.9029799029799029, "roc_auc": 0.942062961047519, "precision": 0.7209944751381215, "recall": 0.7331460674157303, "f1": 0.7270194986072424, "average_precision": 0.8091868452015988}}}, "splits": {"Train": {"rows": 39770, "from": "2020-01-01", "through": "2023-12-31"}, "Validation": {"rows": 10129, "from": "2024-01-01", "through": "2024-12-31"}, "Test": {"rows": 10101, "from": "2025-01-01", "through": "2025-12-31"}}, "test_default_rate": 0.17622017622017622, "majority_accuracy": 0.8237798237798237, "confusion_matrix": [[7886, 435], [510, 1270]], "data_source": "Synthetic demo", "raw_rows": 60000, "clean_rows": 60000, "identical_duplicates_removed": 0, "missing_feature_cells": {"annual_income": 1525, "loan_amount": 0, "credit_score": 1455, "debt_to_income": 0, "interest_rate": 0, "term_months": 0, "employment_years": 1509, "prior_delinquencies": 0, "purpose": 0, "home_ownership": 1551}}};
+      const views = {
+        overview: [
+          "Portfolio overview",
+          "Funded volume and observed defaults across the selected portfolio.",
+        ],
+        segments: ["Loan segments", "Compare borrowing purposes by volume, default rate, and principal."],
+        trends: [
+          "Origination trends",
+          "Group historical outcomes by the month each loan was originated.",
+        ],
+        exposure: ["Risk exposure", "Funded principal and observed outcomes for held-out loans only."],
+        validation: [
+          "Model validation",
+          "Results for the full test period, with both models evaluated on the same loans.",
+        ],
+      };
+      const metricLabels = {
+        accuracy: "Accuracy",
+        roc_auc: "ROC AUC",
+        precision: "Precision",
+        recall: "Recall",
+        f1: "F1",
+        average_precision: "Average precision",
+      };
+      const find = (id) => document.getElementById(id);
+      const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+      const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+      const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
+      const fmt = (n) => number.format(n);
+      const pct = (n) => percent.format(n);
+      const escapeText = (value) =>
+        String(value).replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      const ratio = (a, b) => (b ? a / b : 0);
+      let page = "overview";
+
+      function sum(rows) {
+        const totals = { loans: 0, defaults: 0, principal: 0, defaulted_principal: 0 };
+        for (const row of rows) for (const field of Object.keys(totals)) totals[field] += row[field];
+        return totals;
+      }
+      function groups(rows, field) {
+        const grouped = new Map();
+        for (const row of rows) {
+          if (!grouped.has(row[field])) grouped.set(row[field], []);
+          grouped.get(row[field]).push(row);
+        }
+        return [...grouped]
+          .map(([name, items]) => ({ name, ...sum(items) }))
+          .sort((a, b) => a.name.localeCompare(b.name));
+      }
+      function cards(items) {
+        return (
+          '<div class="grid">' +
+          items
+            .map(
+              ([label, value]) =>
+                '<div class="card"><span>' +
+                escapeText(label) +
+                "</span><strong>" +
+                escapeText(value) +
+                "</strong></div>",
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function bars(title, rows, getValue, format) {
+        const maximum = Math.max(0, ...rows.map(getValue));
+        const graph = rows
+          .map((row) => {
+            const value = getValue(row);
+            return (
+              '<div class="chart-row"><span>' +
+              escapeText(row.name) +
+              '</span><div class="track" aria-hidden="true"><div class="bar" style="width:' +
+              100 * ratio(value, maximum) +
+              '%"></div></div><span class="value">' +
+              format(value) +
+              "</span></div>"
+            );
+          })
+          .join("");
+        return '<section class="panel"><h2>' + title + "</h2>" + graph + "</section>";
+      }
+      function table(title, headers, rows, selectedIndex = -1) {
+        return (
+          '<section class="panel"><h2>' +
+          title +
+          '</h2><div class="scroll"><table aria-label="' +
+          escapeText(title) +
+          '"><thead><tr>' +
+          headers.map((h) => '<th scope="col">' + escapeText(h) + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows
+            .map(
+              (row, i) =>
+                "<tr" +
+                (i === selectedIndex ? ' class="selected"' : "") +
+                ">" +
+                row.map((cell) => "<td>" + escapeText(cell) + "</td>").join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table></div></section>"
+        );
+      }
+      const defaultRate = (row) => ratio(row.defaults, row.loans);
+      const loanRows = (rows) =>
+        rows.map((r) => [r.name, fmt(r.loans), fmt(r.defaults), pct(defaultRate(r)), fmt(r.principal)]);
+      const loanHeaders = (label) => [label, "Loans", "Defaults", "Default rate", "Funded principal"];
+
+      function overviewNote(purposes, totals) {
+        let message = fmt(totals.defaults) + " of " + fmt(totals.loans) + " loans defaulted.";
+        if (purposes.length > 1) {
+          const largest = purposes.reduce((a, b) => (a.loans > b.loans ? a : b));
+          const highest = purposes.reduce((a, b) => (defaultRate(a) > defaultRate(b) ? a : b));
+          message +=
+            " " +
+            largest.name +
+            " had the most loans (" +
+            fmt(largest.loans) +
+            "). " +
+            highest.name +
+            " had the highest default rate (" +
+            pct(defaultRate(highest)) +
+            ").";
+        }
+        return '<p class="summary">' + escapeText(message) + "</p>";
+      }
+      function validation(r) {
+        const chosen = r.results[r.selected_model].test;
+        const names = Object.keys(r.results);
+        const rows = names.map((name) => [
+          name,
+          ...Object.keys(metricLabels).map((key) => pct(r.results[name].test[key])),
+          pct(r.results[name].threshold),
+        ]);
+        const [negative, positive] = r.confusion_matrix;
+        const cohort = r.splits.Test;
+        return (
+          cards([
+            ["Selected model", r.selected_model],
+            ["Test loans", fmt(cohort.rows)],
+            ["Majority baseline", pct(r.majority_accuracy)],
+            ["Test default rate", pct(r.test_default_rate)],
+          ]) +
+          table(
+            "Held-out comparison",
+            ["Model", ...Object.values(metricLabels), "Threshold"],
+            rows,
+            names.indexOf(r.selected_model),
+          ) +
+          table(
+            "Selected model confusion matrix",
+            ["Actual outcome", "Predicted no default", "Predicted default"],
+            [
+              ["No default", ...negative.map(fmt)],
+              ["Default", ...positive.map(fmt)],
+            ],
+          ) +
+          '<p class="muted">Test cohort ' +
+          escapeText(cohort.from) +
+          " to " +
+          escapeText(cohort.through) +
+          " · Selected model recall " +
+          pct(chosen.recall) +
+          ".</p>"
+        );
+      }
+      function renderPage(pageName) {
+        page = pageName;
+        for (const button of document.querySelectorAll("nav button")) {
+          if (button.dataset.page === page) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        }
+        find("heading").textContent = views[page][0];
+        find("subtitle").textContent = views[page][1];
+        find("filters").hidden = page === "validation";
+        let rows = data.segments.filter(
+          (row) =>
+            (!find("year").value || row.origination_month.startsWith(find("year").value + "-")) &&
+            (!find("purpose").value || row.purpose === find("purpose").value),
+        );
+        if (page === "exposure") rows = rows.filter((r) => r.risk_band !== "Unscored");
+        const totals = sum(rows);
+        const purposes = groups(rows, "purpose");
+        const months = groups(rows, "origination_month");
+        let html;
+        if (page === "validation") {
+          html = validation(data.report);
+        } else if (!rows.length) {
+          html = '<section class="panel"><p>No loans match these filters.</p>';
+          if (page === "exposure") {
+            const test = data.report.splits.Test;
+            html +=
+              '<p class="muted">Scored loans cover ' +
+              escapeText(test.from) +
+              " through " +
+              escapeText(test.through) +
+              ". Choose All years to include this period.</p>";
+          }
+          html += "</section>";
+        } else if (page === "overview") {
+          html =
+            cards([
+              ["Loans", fmt(totals.loans)],
+              ["Default rate", pct(defaultRate(totals))],
+              ["Funded principal", compact.format(totals.principal)],
+              ["Defaulted principal", compact.format(totals.defaulted_principal)],
+            ]) +
+            overviewNote(purposes, totals) +
+            bars("Loan volume by purpose", purposes, (r) => r.loans, fmt) +
+            bars("Default rate by purpose", purposes, defaultRate, pct);
+        } else if (page === "segments") {
+          html =
+            bars("Default rate by purpose", purposes, defaultRate, pct) +
+            table("Segment performance", loanHeaders("Purpose"), loanRows(purposes));
+        } else if (page === "trends") {
+          html =
+            bars("Default rate by origination month", months, defaultRate, pct) +
+            table("Monthly originations", loanHeaders("Origination month"), loanRows(months));
+        } else {
+          const order = ["Low", "Medium", "High"];
+          const risks = groups(rows, "risk_band").sort(
+            (a, b) => order.indexOf(a.name) - order.indexOf(b.name),
+          );
+          html =
+            cards([
+              ["Held-out loans", fmt(totals.loans)],
+              ["Observed defaults", fmt(totals.defaults)],
+              ["Funded principal", compact.format(totals.principal)],
+            ]) +
+            bars("Default rate by risk band", risks, defaultRate, pct) +
+            table("Held-out exposure by band", loanHeaders("Risk band"), loanRows(risks)) +
+            '<p class="muted">Low &lt;10% · Medium 10% to &lt;30% · High ≥30% model score.</p>';
+        }
+        find("content").innerHTML = html;
+      }
+      function init() {
+        if (!data) {
+          find("heading").textContent = "Open outputs/dashboard.html to view the report";
+          find("filters").hidden = true;
+          return;
+        }
+        find("source").textContent = data.report.data_source;
+        const nav = document.querySelector("nav");
+        for (const [key, [label]] of Object.entries(views)) {
+          const button = document.createElement("button");
+          button.textContent = label;
+          button.dataset.page = key;
+          button.addEventListener("click", () => renderPage(key));
+          nav.append(button);
+        }
+        const filterOptions = {
+          year: [
+            "All years",
+            [...new Set(data.segments.map((r) => r.origination_month.slice(0, 4)))].sort(),
+          ],
+          purpose: ["All purposes", [...new Set(data.segments.map((r) => r.purpose))].sort()],
+        };
+        for (const [id, [label, values]] of Object.entries(filterOptions)) {
+          const select = find(id);
+          select.add(new Option(label, ""));
+          for (const value of values) select.add(new Option(value, value));
+          select.addEventListener("change", () => renderPage(page));
+        }
+        renderPage(page);
+      }
+      init();
+    </script>
+  </body>
+</html>
