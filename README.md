@@ -1,31 +1,97 @@
 # RiskVision AI
 
-**Financial risk analysis · Prem Sharma**
+A machine learning project for loan default prediction and financial risk analysis.
 
-Which loan segment accounts for the most defaults, and which has the highest default rate? In this portfolio, debt consolidation has the most defaults (3,548), while business loans have the highest rate (17.82%). The difference comes down to volume. The portfolio includes 22,772 debt consolidation loans and 5,495 business loans.
+RiskVision AI explores how borrower and loan characteristics relate to default risk. It uses a synthetic dataset of 60,000 loans, compares two classification models and presents the results through an offline HTML dashboard, SQLite and Power BI.
 
-RiskVision explores these patterns using **60,000 synthetic loans**. A Python pipeline compares two classifiers, scores later loans and exports the results to SQLite, a browser dashboard and a five-page Power BI report. The simulation defines the outcomes, so the results describe this dataset only.
+## What it does
 
-## Open the reports
+- Cleans and preprocesses loan records.
+- Trains logistic regression and histogram gradient boosting models.
+- Evaluates predictions on a separate test period.
+- Scores new loan applications from a CSV file.
+- Generates an interactive browser dashboard and a five-page Power BI report.
 
-- For a quick demo, open `outputs/dashboard.html` in a browser. Select **2025** and **Auto** to see 1,368 loans and 225 defaults. Model validation always covers the entire test period.
-- In Power BI Desktop, open `outputs/powerbi/RiskVision.pbip` with both companion folders beside it. Select **Refresh** to load the embedded summaries. Changes to the model or source data require running the Python pipeline again.
-- In a SQLite client, open `outputs/riskvision.sqlite` and query the loan table or any of the six views.
+**Tech stack:** Python, Pandas, NumPy, Scikit-learn, Joblib, SQLite, SQL, HTML and Power BI.
 
-## Reproduce the analysis
+## Quick demo (no Python required)
 
-From this folder, run the following in Windows PowerShell with Python 3.12 installed.
+1. Click **Code → Download ZIP** on GitHub and extract the downloaded folder.
+2. Open the extracted project folder.
+3. Open [outputs/dashboard.html](outputs/dashboard.html) in your browser.
+4. Use the filters to explore the loan portfolio. Try selecting **2025** and **Auto**.
+
+The dashboard displays precomputed results. You do not need to start a server or train a model just to view it.
+
+## Run the project locally
+
+### 1. Get the project
+
+Download and extract the ZIP as described above, or clone the repository using Git:
+
+```bash
+git clone https://github.com/PremNSharma/RiskVisionAI.git
+cd RiskVisionAI
+```
+
+### 2. Install the prerequisites
+
+- [Python 3.12](https://www.python.org/downloads/) (64-bit recommended)
+- A terminal or an editor such as [VS Code](https://code.visualstudio.com/) (optional)
+- [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (optional, Windows only)
+
+Open a terminal inside the folder containing `riskvision.py` and `requirements.txt`.
+
+### 3. Windows (PowerShell)
+
+Check that Python 3.12 is available:
 
 ```powershell
+py -3.12 --version
 py -3.12 -m venv .venv
+```
+
+If `py` is not recognized, run `python --version`. If it reports Python 3.12, use `python -m venv .venv` instead. If it reports a different version, select or install Python 3.12 first.
+
+Install the dependencies, train the model and score the example applications:
+
+```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe riskvision.py train
 .\.venv\Scripts\python.exe riskvision.py score --csv example_applications.csv
 ```
 
-On macOS or Linux, create the environment with `python3.12 -m venv .venv` and use `.venv/bin/python` for the remaining commands.
+### 4. macOS or Linux
 
-Training writes to `outputs/` by default. For experiments, supply `--output practice` and score with `--model practice/model.joblib --output practice/predictions.csv`. Close an open SQLite database before rebuilding it on Windows.
+```bash
+python3.12 --version
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python riskvision.py train
+.venv/bin/python riskvision.py score --csv example_applications.csv
+```
+
+Run the commands one at a time. The virtual environment only needs to be created once. These commands use its Python executable directly, so activation is not required.
+
+## View the results
+
+| Output | How to open it |
+|---|---|
+| [HTML dashboard](outputs/dashboard.html) | Open locally in a browser and refresh after training. |
+| [Power BI project](outputs/powerbi/RiskVision.pbip) | Open in Power BI Desktop with both companion folders beside it, then select Refresh. |
+| [SQLite database](outputs/riskvision.sqlite) | Open in a SQLite client to explore the loan table and six reporting views. |
+
+Training writes to `outputs/` by default. Close any open SQLite database before rebuilding it on Windows.
+
+## Troubleshooting
+
+| Problem | What to try |
+|---|---|
+| Python or py is not recognized | Install Python 3.12, enable PATH during setup and reopen your terminal. |
+| Dependency installation fails | Check the Python version and recreate the virtual environment with Python 3.12 if necessary. |
+| requirements.txt is not found | Open the terminal in the extracted project folder. |
+| PowerShell blocks activation | Use the direct Python executable commands above; activation is unnecessary. |
+| Dashboard shows old results | Run training again and refresh the browser. |
 
 ## Model selection
 
@@ -76,3 +142,11 @@ ORDER BY mean_score;
 ```
 
 In the high band, the mean score is 64.84% and the observed default rate is 73.04%. That gap is a reason to examine calibration before interpreting a score as an exact probability. Defaulted principal measures the original funded amount associated with defaults. Estimating realised losses would also require repayments and recoveries.
+
+## Limitations
+
+This is an educational project using simulated loan data, not a production credit scoring system. The reported metrics describe the bundled dataset and should not be treated as evidence of performance on real borrowers. Real-world use would require independent validation, fairness checks and calibration.
+
+## Author
+
+Prem Sharma — [GitHub](https://github.com/PremNSharma)
